@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 80" width="280" height="80" fill="none">
+  <!-- Roots Emblem Icon -->
+  <g transform="translate(4, 8)">
+    <!-- Outer botanical vessel / sprout bulb -->
+    <path
+      d="M8 20 C18 18 26 26 34 26 C42 26 50 18 60 20 C62 42 56 60 34 60 C12 60 6 42 8 20 Z"
+      fill="#1F2E20"
+    />
+    <!-- Sprout leaf inner silhouette -->
+    <path
+      d="M34 28 C32 33 24 34 19 28 C23 41 31 43 32.5 48 L35.5 48 C37 43 45 41 49 28 C44 34 36 33 34 28 Z"
+      fill="#FAF7F0"
+    />
+    <!-- Stem stem line -->
+    <path
+      d="M33 46 L33 52 L35 52 L35 46 Z"
+      fill="#FAF7F0"
+    />
+    <!-- Delicate root tendrils -->
+    <circle cx="34" cy="55" r="1.5" fill="#FAF7F0" />
+  </g>
+
+  <!-- Typography: "roots" -->
+  <g transform="translate(76, 44)">
+    <text
+      x="0"
+      y="0"
+      font-family="system-ui, -apple-system, 'Playfair Display', serif"
+      font-weight="900"
+      font-size="38"
+      letter-spacing="-0.04em"
+      fill="#1F2E20"
+    >roots</text>
+  </g>
+
+  <!-- Subtitle: "by fitopus" -->
+  <g transform="translate(80, 62)">
+    <text
+      x="0"
+      y="0"
+      font-family="system-ui, -apple-system, sans-serif"
+      font-weight="600"
+      font-size="12"
+      letter-spacing="0.22em"
+      fill="#5A6D58"
+    >by fitopus</text>
+  </g>
+</svg>

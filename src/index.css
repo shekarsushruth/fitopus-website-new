@@ -62,3 +62,40 @@
   border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
 }
 
+/* Variation 3: Editorial Greens Design Tokens */
+.font-serif-cormorant {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-geist {
+  font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-geist-mono {
+  font-family: 'Geist Mono', monospace;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.btn-round {
+  padding: 12px 32px;
+  border-radius: 100px;
+  border: 1px solid #1a1a1a;
+  background: transparent;
+  font-family: 'Geist', sans-serif;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #1a1a1a;
+}
+
+.btn-round:hover {
+  background: #1a1a1a;
+  color: #f8f7f4;
+}
+

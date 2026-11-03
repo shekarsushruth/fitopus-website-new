@@ -1,67 +1,17 @@
-import { motion, AnimatePresence } from 'motion/react';
-import { useState } from 'react';
+import { motion } from 'motion/react';
+import { MealType, Subscription } from '../types';
+import RootsLogo from './roots/RootsLogo';
 
 interface LandingScreenProps {
+  subscription?: Subscription;
   onGetStarted: (goalId?: string) => void;
+  onStartTrial?: (meals: MealType[], goalId?: string) => void;
+  onQuickSubscribe?: (goalId?: string, durationId?: string, meals?: MealType[]) => void;
   onViewMenu: () => void;
+  onNavigateToRoots?: () => void;
 }
 
-type Gender = 'male' | 'female';
-type ActivityLevel = 'sedentary' | 'light' | 'moderate' | 'active';
-
-const ACTIVITY_LABELS: Record<ActivityLevel, string> = {
-  sedentary: 'Sedentary',
-  light: 'Lightly Active',
-  moderate: 'Moderately Active',
-  active: 'Very Active',
-};
-
-const ACTIVITY_MULTIPLIERS: Record<ActivityLevel, number> = {
-  sedentary: 1.2,
-  light: 1.375,
-  moderate: 1.55,
-  active: 1.725,
-};
-
-function calcCalories(age: number, weight: number, height: number, gender: Gender, activity: ActivityLevel) {
-  // Mifflin-St Jeor BMR
-  const bmr = gender === 'male'
-    ? 10 * weight + 6.25 * height - 5 * age + 5
-    : 10 * weight + 6.25 * height - 5 * age - 161;
-  const tdee = Math.round(bmr * ACTIVITY_MULTIPLIERS[activity]);
-  return {
-    maintain: tdee,
-    lose: tdee - 500,
-    gain: tdee + 300,
-  };
-}
-
-export default function LandingScreen({ onGetStarted, onViewMenu }: LandingScreenProps) {
-  const [calcAge, setCalcAge] = useState('');
-  const [calcWeight, setCalcWeight] = useState('');
-  const [calcHeight, setCalcHeight] = useState('');
-  const [calcGender, setCalcGender] = useState<Gender>('male');
-  const [calcActivity, setCalcActivity] = useState<ActivityLevel>('moderate');
-  const [calcResult, setCalcResult] = useState<{ maintain: number; lose: number; gain: number } | null>(null);
-  const [calcError, setCalcError] = useState('');
-
-  function handleCalc() {
-    const age = parseInt(calcAge);
-    const weight = parseFloat(calcWeight);
-    const height = parseFloat(calcHeight);
-
-    if (!calcAge || !calcWeight || !calcHeight || isNaN(age) || isNaN(weight) || isNaN(height)) {
-      setCalcError('Please fill in all fields with valid numbers.');
-      return;
-    }
-    if (age < 10 || age > 100) { setCalcError('Age must be between 10 and 100.'); return; }
-    if (weight < 20 || weight > 300) { setCalcError('Enter a valid weight (20–300 kg).'); return; }
-    if (height < 100 || height > 250) { setCalcError('Enter a valid height (100–250 cm).'); return; }
-
-    setCalcError('');
-    setCalcResult(calcCalories(age, weight, height, calcGender, calcActivity));
-  }
-
+export default function LandingScreen({ onGetStarted, onViewMenu, onNavigateToRoots }: LandingScreenProps) {
   return (
     <div className="bg-surface text-on-surface font-body overflow-x-hidden">
       {/* TopNavBar */}
@@ -70,7 +20,7 @@ export default function LandingScreen({ onGetStarted, onViewMenu }: LandingScree
           <div className="text-3xl font-black text-on-surface italic font-headline tracking-tight">
             Fitopus
           </div>
-          <div className="hidden md:flex items-center gap-10">
+          <div className="hidden md:flex items-center gap-8">
             <a className="text-primary border-b-4 border-primary-container pb-1 font-headline font-bold tracking-tight hover:scale-105 transition-transform duration-200" href="#">Home</a>
             <button 
               onClick={onViewMenu}
@@ -78,6 +28,15 @@ export default function LandingScreen({ onGetStarted, onViewMenu }: LandingScree
             >
               Menu
             </button>
+            {onNavigateToRoots && (
+              <button 
+                onClick={onNavigateToRoots}
+                className="text-[#1F2E20] font-headline font-bold tracking-tight hover:scale-105 transition-transform duration-200 flex items-center gap-1.5 bg-[#EAE3D2] px-3.5 py-1.5 rounded-full text-xs border border-[#D5CBB4]"
+              >
+                <span className="w-2 h-2 rounded-full bg-[#396245]" />
+                Roots Microgreens
+              </button>
+            )}
             <a className="text-on-surface opacity-80 font-headline font-bold tracking-tight hover:scale-105 hover:text-secondary transition-transform duration-200" href="#">Community</a>
             <a className="text-on-surface opacity-80 font-headline font-bold tracking-tight hover:scale-105 hover:text-secondary transition-transform duration-200" href="#">About</a>
           </div>
@@ -101,31 +60,49 @@ export default function LandingScreen({ onGetStarted, onViewMenu }: LandingScree
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <span className="inline-block px-4 py-1 mb-6 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-xs tracking-widest uppercase font-bold -rotate-2">
-                The Future of Fitness
-              </span>
-              <h1 className="text-5xl md:text-8xl font-display font-extrabold text-on-surface leading-[0.9] tracking-tighter mb-8">
-                Healthy Meals, <br/> 
-                <span className="text-secondary italic">Delivered Daily</span>
+              <div className="flex flex-wrap items-center gap-2.5 mb-6">
+                <span className="inline-block px-4 py-1 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-xs tracking-widest uppercase font-bold -rotate-2">
+                  The Future of Fitness
+                </span>
+                {onNavigateToRoots && (
+                  <button
+                    onClick={onNavigateToRoots}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#1F2E20] text-[#F7F4EE] hover:bg-[#2F4531] text-xs font-headline font-bold transition-all shadow-xs"
+                  >
+                    <span>🌱 Roots Microgreens</span>
+                    <span className="text-[10px] text-[#C28B52] uppercase font-bold">New</span>
+                  </button>
+                )}
+              </div>
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-extrabold text-on-surface leading-[1.05] tracking-tight mb-8">
+                Every version of you deserves a healthier beginning and <br />
+                <span className="text-secondary italic">It all starts with one healthy meal.</span>
               </h1>
-              <p className="text-lg md:text-xl text-on-surface-variant max-w-lg mb-10 font-medium leading-relaxed">
-                Ditch the prep, keep the vibe. Chef-crafted nutrition tailored to your goals, delivered right to your doorstep.
-              </p>
+              <div className="space-y-3 max-w-xl mb-10 text-base md:text-lg text-on-surface-variant font-medium leading-relaxed">
+                <p>
+                  With work, responsibilities and everything life throws your way, eating well can easily take a backseat. That's where we come in.
+                </p>
+                <p>
+                  <strong className="font-bold text-on-surface">With daily meal subscriptions tailored to your goals</strong>, we make looking after yourself one less thing to worry about.
+                </p>
+              </div>
               <div className="flex flex-wrap items-center gap-4">
                 <button
                   onClick={() => onGetStarted()}
                   className="bg-on-surface text-surface py-5 px-10 rounded-full font-headline font-bold text-lg hover:scale-105 active:scale-95 transition-all shadow-xl"
                 >
-                  Get Started
+                  Get started
                 </button>
                 <button
                   onClick={onViewMenu}
-                  className="text-on-surface font-headline font-bold text-lg underline underline-offset-4 opacity-70 hover:opacity-100 transition-opacity"
+                  className="text-on-surface font-headline font-bold text-lg underline underline-offset-4 opacity-75 hover:opacity-100 transition-opacity"
                 >
-                  View Menu
+                  Explore our menu →
                 </button>
               </div>
-              <p className="mt-4 text-sm text-on-surface-variant/80 font-medium">Starting from <span className="font-black text-on-surface">₹250/meal</span> · No lock-in</p>
+              <p className="mt-4 text-sm text-on-surface-variant/85 font-medium">
+                Fresh meals from <span className="font-black text-on-surface">₹210</span> · Made for your goals and your everyday life
+              </p>
             </motion.div>
             <motion.div 
               className="relative"
@@ -182,153 +159,6 @@ export default function LandingScreen({ onGetStarted, onViewMenu }: LandingScree
           </div>
         </section>
 
-        {/* Calorie Calculator */}
-        <section className="py-14 px-6 bg-surface">
-          <div className="max-w-4xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="text-center mb-10"
-            >
-              <span className="inline-block px-4 py-1 mb-4 rounded-full bg-secondary-container text-on-secondary-container font-label text-xs tracking-widest uppercase font-bold">
-                Free Tool
-              </span>
-              <h2 className="text-4xl md:text-6xl font-headline font-black tracking-tight">
-                What does your <span className="text-secondary italic">body need?</span>
-              </h2>
-              <p className="mt-3 text-on-surface-variant text-lg max-w-xl mx-auto">
-                Find your daily calorie target in seconds — no sign-up needed.
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="bg-surface-container-low rounded-2xl p-6 md:p-10 shadow-sm"
-            >
-              {/* Gender toggle */}
-              <div className="mb-6">
-                <p className="text-sm font-headline font-bold text-on-surface-variant mb-2 uppercase tracking-widest">I am</p>
-                <div className="flex gap-3">
-                  {(['male', 'female'] as Gender[]).map(g => (
-                    <button
-                      key={g}
-                      onClick={() => setCalcGender(g)}
-                      className={`flex-1 py-3 rounded-xl font-headline font-bold text-sm capitalize transition-all ${
-                        calcGender === g
-                          ? 'bg-on-surface text-surface shadow-md scale-[1.02]'
-                          : 'bg-surface-container text-on-surface-variant hover:bg-surface-container-highest'
-                      }`}
-                    >
-                      <span className="material-symbols-outlined align-middle mr-1 text-base">
-                        {g === 'male' ? 'man' : 'woman'}
-                      </span>
-                      {g}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Numeric inputs */}
-              <div className="grid grid-cols-3 gap-4 mb-6">
-                {[
-                  { label: 'Age', unit: 'yrs', value: calcAge, set: setCalcAge, placeholder: '25' },
-                  { label: 'Weight', unit: 'kg', value: calcWeight, set: setCalcWeight, placeholder: '70' },
-                  { label: 'Height', unit: 'cm', value: calcHeight, set: setCalcHeight, placeholder: '170' },
-                ].map(({ label, unit, value, set, placeholder }) => (
-                  <div key={label}>
-                    <label className="block text-xs font-headline font-bold text-on-surface-variant uppercase tracking-widest mb-2">{label}</label>
-                    <div className="relative">
-                      <input
-                        type="number"
-                        placeholder={placeholder}
-                        value={value}
-                        onChange={e => set(e.target.value)}
-                        className="w-full bg-surface border border-outline-variant rounded-xl px-4 py-3 font-headline font-bold text-lg text-on-surface placeholder:text-on-surface-variant/30 focus:outline-none focus:ring-2 focus:ring-primary/40 transition"
-                      />
-                      <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-on-surface-variant/50">{unit}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Activity level */}
-              <div className="mb-8">
-                <p className="text-xs font-headline font-bold text-on-surface-variant uppercase tracking-widest mb-3">Activity Level</p>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-                  {(Object.keys(ACTIVITY_LABELS) as ActivityLevel[]).map(lvl => (
-                    <button
-                      key={lvl}
-                      onClick={() => setCalcActivity(lvl)}
-                      className={`py-2.5 px-3 rounded-xl text-xs font-headline font-bold transition-all ${
-                        calcActivity === lvl
-                          ? 'bg-primary-container text-on-primary-container shadow-sm scale-[1.03]'
-                          : 'bg-surface-container text-on-surface-variant hover:bg-surface-container-highest'
-                      }`}
-                    >
-                      {ACTIVITY_LABELS[lvl]}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Error */}
-              {calcError && (
-                <p className="text-sm text-red-500 font-medium mb-4 text-center">{calcError}</p>
-              )}
-
-              {/* Calculate button */}
-              <button
-                onClick={handleCalc}
-                className="w-full bg-on-surface text-surface font-headline font-black text-lg py-4 rounded-xl hover:scale-[1.02] active:scale-95 transition-all shadow-lg"
-              >
-                Calculate My Calories
-              </button>
-
-              {/* Result */}
-              <AnimatePresence>
-                {calcResult && (
-                  <motion.div
-                    key="result"
-                    initial={{ opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 8 }}
-                    transition={{ duration: 0.4 }}
-                    className="mt-8 pt-8 border-t border-outline-variant/30"
-                  >
-                    <p className="text-center text-sm font-headline font-bold text-on-surface-variant uppercase tracking-widest mb-5">
-                      Your Daily Calorie Targets
-                    </p>
-                    <div className="grid grid-cols-3 gap-4 mb-6">
-                      {[
-                        { label: 'Lose Weight', kcal: calcResult.lose, color: 'bg-secondary-container', textColor: 'text-secondary', icon: 'trending_down' },
-                        { label: 'Maintain', kcal: calcResult.maintain, color: 'bg-primary-container', textColor: 'text-primary', icon: 'balance' },
-                        { label: 'Build Muscle', kcal: calcResult.gain, color: 'bg-tertiary-container', textColor: 'text-tertiary', icon: 'trending_up' },
-                      ].map(({ label, kcal, color, textColor, icon }) => (
-                        <div key={label} className={`${color} rounded-xl p-4 text-center`}>
-                          <span className={`material-symbols-outlined ${textColor} text-2xl`}>{icon}</span>
-                          <p className="text-2xl font-headline font-black text-on-surface mt-1">{kcal.toLocaleString()}</p>
-                          <p className="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mt-0.5">kcal / day</p>
-                          <p className="text-xs font-headline font-bold text-on-surface mt-2">{label}</p>
-                        </div>
-                      ))}
-                    </div>
-                    <button
-                      onClick={() => onGetStarted()}
-                      className="w-full bg-primary-container text-on-primary-container font-headline font-bold py-3 rounded-xl hover:scale-[1.02] active:scale-95 transition-all text-sm"
-                    >
-                      Build a plan around this →
-                    </button>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.div>
-          </div>
-        </section>
 
         {/* Categories */}
         <section className="py-12 px-6 bg-surface-container-low">
@@ -432,6 +262,66 @@ export default function LandingScreen({ onGetStarted, onViewMenu }: LandingScree
           </div>
         </section>
 
+        {/* Roots by Fitopus Feature Spotlight */}
+        {onNavigateToRoots && (
+          <section className="py-10 px-6">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              className="max-w-5xl mx-auto bg-[#F7F4EE] border border-[#DDD5C0] rounded-2xl p-8 sm:p-12 shadow-sm text-[#1F2E20] relative overflow-hidden"
+            >
+              <div className="grid md:grid-cols-12 gap-8 items-center">
+                <div className="md:col-span-8 space-y-4">
+                  <div className="inline-flex items-center gap-2 bg-[#EBE4D2] px-3.5 py-1.5 rounded-full border border-[#D5CAA8]">
+                    <span className="w-2 h-2 rounded-full bg-[#2F4E31]" />
+                    <span className="font-mono text-[10px] tracking-widest uppercase font-bold text-[#556753]">
+                      NEW FROM FITOPUS LABS
+                    </span>
+                  </div>
+                  <RootsLogo size="md" />
+                  <p className="text-base text-[#465745] font-medium leading-relaxed max-w-xl">
+                    Experience urban hydroponic microgreens harvested at the peak cotyledon stage. Up to 40× concentrated phytonutrients, zero pesticides, and delivered same-day across Bengaluru.
+                  </p>
+                  <div className="flex flex-wrap items-center gap-3 pt-2">
+                    <button
+                      onClick={onNavigateToRoots}
+                      className="bg-[#1F2E20] text-[#F7F4EE] hover:bg-[#2F4531] px-6 py-3 rounded-full text-xs font-bold tracking-wide transition-all shadow-sm active:scale-95 flex items-center gap-2"
+                    >
+                      <span>Explore 8 Harvest Varieties</span>
+                      <span className="text-[#C28B52]">→</span>
+                    </button>
+                    <span className="text-xs font-mono text-[#6E806B]">
+                      Fresh harvest boxes from ₹120 · WhatsApp Order
+                    </span>
+                  </div>
+                </div>
+
+                <div className="md:col-span-4 bg-[#EFE9DC] border border-[#DDD5C0] rounded-xl p-5 space-y-3 font-mono text-xs text-[#4F604E]">
+                  <p className="font-bold text-[#1F2E20] uppercase tracking-wider text-[11px]">HARVEST VARIETIES</p>
+                  <ul className="space-y-1.5 text-[11px]">
+                    <li className="flex items-center justify-between">
+                      <span>• Sunflower Greens</span>
+                      <span className="text-[#849581]">Protein Rich</span>
+                    </li>
+                    <li className="flex items-center justify-between">
+                      <span>• Sweet Pea Shoots</span>
+                      <span className="text-[#849581]">Vit A &amp; C</span>
+                    </li>
+                    <li className="flex items-center justify-between">
+                      <span>• Broccoli (Round Green)</span>
+                      <span className="text-[#849581]">Sulforaphane</span>
+                    </li>
+                    <li className="flex items-center justify-between">
+                      <span>• Roots Signature Mix Box</span>
+                      <span className="text-[#C28B52] font-bold">Chef Sampler</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </motion.div>
+          </section>
+        )}
+
         {/* CTA */}
         <section className="py-12 px-6">
           <motion.div 
@@ -460,10 +350,18 @@ export default function LandingScreen({ onGetStarted, onViewMenu }: LandingScree
       <footer className="w-full rounded-t-[3rem] mt-8 bg-primary-container text-on-surface">
         <div className="flex flex-col items-center justify-center p-10 w-full text-center">
           <div className="text-4xl font-black mb-4 font-headline italic tracking-tighter">Fitopus</div>
-          <div className="flex flex-wrap justify-center gap-8 mb-6">
+          <div className="flex flex-wrap justify-center items-center gap-8 mb-6">
             {['Manifesto', 'Privacy Policy', 'Terms of Vibes', 'Contact Us'].map(l => (
               <a key={l} className="font-label uppercase tracking-widest text-xs font-bold hover:tracking-[0.15em] transition-all opacity-70 hover:opacity-100" href="#">{l}</a>
             ))}
+            {onNavigateToRoots && (
+              <button
+                onClick={onNavigateToRoots}
+                className="font-label uppercase tracking-widest text-xs font-bold text-[#1F2E20] hover:tracking-[0.15em] transition-all bg-[#EAE3D2] px-3 py-1 rounded-full border border-[#D5CBB4]"
+              >
+                🌱 Roots Microgreens
+              </button>
+            )}
           </div>
           <p className="font-label uppercase tracking-widest text-[10px] opacity-60">
             © 2026 Fitopus. Stay Kinetic. Stay Joyful.
