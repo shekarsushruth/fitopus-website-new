@@ -1,0 +1,649 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fitopus — Bold Geometric Sans Edition</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#FFD43B',
+            'on-primary': '#141310',
+            'primary-container': '#FFD43B',
+            'on-primary-container': '#141310',
+            'secondary': '#1B3028',
+            'on-secondary': '#F5F7F5',
+            'secondary-container': '#D5E6DE',
+            'on-secondary-container': '#14261F',
+            'tertiary': '#141310',
+            'on-tertiary': '#FAF7F0',
+            'surface': '#FAF7F0',
+            'surface-container-lowest': '#FFFFFF',
+            'surface-container-low': '#F2EDE2',
+            'surface-container': '#EAE3D4',
+            'on-surface': '#141310',
+            'on-surface-variant': '#4E4A41',
+            'outline': '#7A7467',
+            'outline-variant': '#D6CFC0',
+            'obsidian': '#141310',
+            'obsidian-elevated': '#1E1C17',
+            'obsidian-border': '#333028',
+            'on-obsidian': '#FAF7F0',
+            'on-obsidian-muted': '#C8C2B4',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '88px',
+          },
+          fontFamily: {
+            'display': ['"Bricolage Grotesque"', 'sans-serif'],
+            'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+            'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'label': ['"JetBrains Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-xl': ['68px', { lineHeight: '70px', letterSpacing: '-2.0px', fontWeight: '800' }],
+            'display-xl-mobile': ['38px', { lineHeight: '42px', letterSpacing: '-1.0px', fontWeight: '800' }],
+            'display-lg': ['50px', { lineHeight: '54px', letterSpacing: '-1.4px', fontWeight: '800' }],
+            'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.6px', fontWeight: '700' }],
+            'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.8px', fontWeight: '700' }],
+            'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-sm': ['21px', { lineHeight: '27px', letterSpacing: '-0.3px', fontWeight: '700' }],
+            'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+            'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Dark Architectural Navigation -->
+    <header class="sticky top-0 z-40 border-b border-obsidian-border bg-obsidian/95 text-on-obsidian backdrop-blur-sm">
+      <div class="mx-auto flex max-w-7xl items-center justify-between px-gutter-xl py-gutter-md">
+        <a href="#" class="font-display text-headline-md tracking-tight text-on-obsidian flex items-center gap-gutter-sm">
+          <span class="inline-block h-3 w-3 rounded-full bg-primary"></span>
+          <span>Fitopus</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-gutter-xl" aria-label="Primary">
+          <a href="#" class="font-body text-label-lg text-primary border-b-2 border-primary pb-gutter-xs" data-design-text-token="label-lg">Home</a>
+          <a href="#menu" class="font-body text-label-lg text-on-obsidian-muted hover:text-on-obsidian transition-colors" data-design-text-token="label-lg">Menu</a>
+          <a href="#roots" class="inline-flex items-center gap-gutter-xs rounded-full border border-obsidian-border bg-obsidian-elevated px-gutter-md py-gutter-xs font-body text-body-sm text-primary hover:bg-obsidian-border transition-colors">
+            <span class="inline-block h-2 w-2 rounded-full bg-primary"></span>
+            <span data-design-text-token="body-sm">Roots Microgreens</span>
+          </a>
+          <a href="#community" class="font-body text-label-lg text-on-obsidian-muted hover:text-on-obsidian transition-colors" data-design-text-token="label-lg">Community</a>
+          <a href="#ritual" class="font-body text-label-lg text-on-obsidian-muted hover:text-on-obsidian transition-colors" data-design-text-token="label-lg">About</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <button data-component-id="button-primary-compact" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center rounded-full bg-primary px-gutter-lg py-gutter-sm text-on-primary transition-colors hover:bg-surface hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95">
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Get started</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Bold Obsidian Hero -->
+      <section class="bg-obsidian text-on-obsidian border-b border-obsidian-border py-gutter-xl md:py-section">
+        <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-gutter-xl px-gutter-xl md:grid-cols-12">
+          <div class="flex flex-col items-start gap-gutter-lg md:col-span-7">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="inline-flex items-center rounded-full bg-primary px-gutter-md py-gutter-xs font-label text-label-sm text-on-primary uppercase" data-design-text-token="label-sm">
+                Daily Nutrition · Bengaluru
+              </span>
+              <a href="#roots" class="inline-flex items-center gap-gutter-xs rounded-full border border-obsidian-border bg-obsidian-elevated px-gutter-md py-gutter-xs text-on-obsidian-muted hover:text-primary transition-colors">
+                <span class="material-symbols-outlined text-body-sm text-primary" aria-hidden="true">eco</span>
+                <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Roots Microgreens · New</span>
+              </a>
+            </div>
+
+            <h1 class="font-display text-display-xl-mobile md:text-display-xl text-on-obsidian text-balance" data-design-text-token="display-xl">
+              A healthier you starts with <span class="text-primary">one good meal.</span>
+            </h1>
+
+            <div class="flex flex-col gap-gutter-md max-w-prose">
+              <p class="font-body text-body-lg text-on-obsidian-muted text-pretty" data-design-text-token="body-lg">
+                With work, responsibilities, and everything life throws your way, eating well can easily take a backseat. That is where we come in.
+              </p>
+              <p class="font-body text-body-md text-on-obsidian text-pretty" data-design-text-token="body-md">
+                With daily meal subscriptions tailored to your goals, we make looking after yourself one less thing to worry about.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center rounded-full bg-primary px-gutter-xl py-gutter-md text-on-primary transition-colors hover:bg-surface hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95">
+                <span class="font-body text-label-lg" data-design-text-token="label-lg">Start your subscription</span>
+              </button>
+
+              <a href="#menu" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs rounded-full border border-obsidian-border bg-obsidian-elevated px-gutter-xl py-gutter-md text-on-obsidian transition-colors hover:border-primary hover:text-primary">
+                <span class="font-body text-label-lg" data-design-text-token="label-lg">Explore our menu</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+
+            <div class="mt-gutter-sm grid w-full max-w-lg grid-cols-3 gap-gutter-md border-t border-obsidian-border pt-gutter-lg">
+              <div>
+                <div class="font-display text-headline-md text-primary tabular-nums">₹210</div>
+                <div class="font-label text-label-sm text-on-obsidian-muted uppercase">Per Meal</div>
+              </div>
+              <div>
+                <div class="font-display text-headline-md text-on-obsidian tabular-nums">30g+</div>
+                <div class="font-label text-label-sm text-on-obsidian-muted uppercase">Protein Avg</div>
+              </div>
+              <div>
+                <div class="font-display text-headline-md text-on-obsidian tabular-nums">10k+</div>
+                <div class="font-label text-label-sm text-on-obsidian-muted uppercase">Subscribers</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="md:col-span-5">
+            <figure class="overflow-hidden rounded-xl border border-obsidian-border bg-obsidian-elevated p-gutter-sm">
+              <div class="aspect-[3/4] w-full overflow-hidden rounded-lg bg-obsidian">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6LMKi3mYLWZBqS95d9dw8vrFSr4mMLdWDey5-k9qdgt4p2SOzUELf38ftHb3bpEmogpX6sX8rczA2rl5GTzqEzcIeHbeRBmu_EeLyN17wwbArl3qTAlL77px4njEVK-kt73q7sSXcuO_vz-gTsD_XPehHDCguF36Zj7WIgYhb1n90YWwONo8rXlWd4dEzrnYc4R-nqiyv_xYIVMmj2KoS28exLoA2LPK-xfFFpEhMgFFk" alt="Artisanal healthy grain bowl with grilled herb chicken, avocado, and microgreens" class="h-full w-full object-cover">
+              </div>
+              <figcaption class="flex items-center justify-between px-gutter-sm pt-gutter-md pb-gutter-xs">
+                <span class="font-headline text-headline-sm text-on-obsidian" data-design-text-token="headline-sm">Chef’s Daily Bowl</span>
+                <span class="rounded-full bg-primary px-gutter-md py-gutter-xs font-label text-label-sm text-on-primary uppercase tabular-nums" data-design-text-token="label-sm">Fresh Daily</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works: Bold Architectural Steps -->
+      <section id="ritual" class="border-b border-outline-variant bg-surface py-gutter-xl md:py-section">
+        <div class="mx-auto max-w-7xl px-gutter-xl">
+          <div class="mb-gutter-xl flex flex-col gap-gutter-sm md:flex-row md:items-end md:justify-between">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-secondary uppercase" data-design-text-token="label-sm">The Fitopus Ritual</span>
+              <h2 class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface" data-design-text-token="display-lg">
+                Simple, deliberate <span class="underline decoration-primary decoration-4 underline-offset-4">nourishment.</span>
+              </h2>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant max-w-md text-pretty" data-design-text-token="body-md">
+              Three quiet steps from our kitchen to your morning table, engineered for consistency.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-gutter-lg md:grid-cols-3 items-stretch">
+            <div class="flex flex-col justify-between gap-gutter-lg rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-xl">
+              <div class="flex items-center justify-between">
+                <span class="font-display text-display-lg text-outline tabular-nums">01</span>
+                <span class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary text-on-primary">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">restaurant_menu</span>
+                </span>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-md text-on-surface mb-gutter-sm" data-design-text-token="headline-md">Pick Your Plan</h3>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Choose Weight Loss, Muscle Gain, or Balanced Diet—each calibrated to your daily targets.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex flex-col justify-between gap-gutter-lg rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-xl">
+              <div class="flex items-center justify-between">
+                <span class="font-display text-display-lg text-outline tabular-nums">02</span>
+                <span class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-secondary text-on-secondary">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">skillet</span>
+                </span>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-md text-on-surface mb-gutter-sm" data-design-text-token="headline-md">We Cook &amp; Pack</h3>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Our chefs prepare locally sourced ingredients fresh each morning. Zero preservatives, honest flavour.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex flex-col justify-between gap-gutter-lg rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-xl">
+              <div class="flex items-center justify-between">
+                <span class="font-display text-display-lg text-outline tabular-nums">03</span>
+                <span class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-obsidian text-on-obsidian">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">local_shipping</span>
+                </span>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-md text-on-surface mb-gutter-sm" data-design-text-token="headline-md">Daily Delivery</h3>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Fresh meals arrive at your doorstep every morning, ready to enjoy whenever your schedule allows.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Categories / Plans: Asymmetric Bold Gallery -->
+      <section class="border-b border-outline-variant bg-surface-container-low py-gutter-xl md:py-section">
+        <div class="mx-auto max-w-7xl px-gutter-xl">
+          <div class="mb-gutter-xl flex flex-col gap-gutter-sm md:flex-row md:items-end md:justify-between">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-secondary uppercase" data-design-text-token="label-sm">Curated Subscriptions</span>
+              <h2 class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface" data-design-text-token="display-lg">
+                Pick your plan.
+              </h2>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant max-w-md text-pretty" data-design-text-token="body-md">
+              Every subscription adapts to vegetarian, eggitarian, or non-vegetarian preferences.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-gutter-lg md:grid-cols-12 items-stretch">
+            <!-- Weight Loss (Wide Feature) -->
+            <a href="#menu" class="group relative flex min-h-96 flex-col justify-end overflow-hidden rounded-xl border border-outline-variant bg-obsidian md:col-span-6">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBlsUCpHn-Th5Bs2shTznars85XCE9jBamZLFNuC7RvSzjNaiBkPf-ILVVrzer_TFvaCNspyRVRxLsX2-PbtMkPZbanjwzF_4rEEH9NXHSFDTxontjB9UDRXmCOVEYeItLoVxD-ytpRG9DAutsDwzNUUcnkgO2GuCeYVYkcbjFvwd7BMYWQPWBMFwrsrMhQmJsFxCKfLf30eTml6k2SSyo_P8F8yrFPnRodqaWZzltaXGiNaGmFqnkjcT4" alt="Weight Loss Mediterranean quinoa and roasted vegetable salad" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/30 to-transparent"></div>
+              <div class="relative z-10 flex flex-col gap-gutter-xs p-gutter-xl text-on-obsidian">
+                <div class="mb-gutter-xs">
+                  <span class="inline-flex items-center rounded-full bg-primary px-gutter-md py-gutter-xs font-label text-label-sm text-on-primary uppercase" data-design-text-token="label-sm">New</span>
+                </div>
+                <h3 class="font-headline text-headline-lg" data-design-text-token="headline-lg">Weight Loss</h3>
+                <p class="font-body text-body-md text-on-obsidian-muted" data-design-text-token="body-md">Calorie-conscious, nutrient-dense meals crafted for steady progress.</p>
+              </div>
+            </a>
+
+            <!-- Muscle Gain -->
+            <a href="#menu" class="group relative flex min-h-96 flex-col justify-end overflow-hidden rounded-xl border border-outline-variant bg-obsidian md:col-span-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDti7MkIX3Fj8OgPQlJyjd0z6BLl_vpE5wBwNOup9YjekrEiWS-1CDEBbqyioQDZe1dnnboKRN_uU5-4Vi-_Qgv635iPHmoacgWztrsPTOPEMWfnw2wD61X710IrX7izIO5r2iueXZBBfkfKb0VzGJkgORs8xkxY4qO8mdQ_5XGuA6GzShiPuzQemRmpRdgRkKyHz4FplP-ee7_WI2jipa3_o01iocmtBqSpjpb84uOjUKXBVzXbT5-CQ" alt="Muscle Gain high-protein grilled chicken and roasted sweet potato dish" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/30 to-transparent"></div>
+              <div class="relative z-10 flex flex-col gap-gutter-xs p-gutter-lg text-on-obsidian">
+                <h3 class="font-headline text-headline-md" data-design-text-token="headline-md">Muscle Gain</h3>
+                <p class="font-body text-body-sm text-on-obsidian-muted" data-design-text-token="body-sm">Protein-forward fuel for strength and recovery.</p>
+              </div>
+            </a>
+
+            <!-- Balanced Diet -->
+            <a href="#menu" class="group relative flex min-h-96 flex-col justify-end overflow-hidden rounded-xl border border-outline-variant bg-obsidian md:col-span-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCzT87gi2Y_7TPzzl21fH2F10aFdt57sU61FePgK8dxYQLQ9vxeC0o6dkBF4Na9zZmpE-YPzyheE7qTCgAEL5plFkOJJWB-HEI09ZtzFH_OLIXy1UACwq_YOR5kxE5dUC3DEr_RNJdlf78BzprusHCS2Vk7R7biWhm5dT15F2ymaXFhmhaKOe8CB6IIwobSkeQG9Dibw4wuij8FkDZc-2p7CBQICPAqjeDofvWyCw1oJnylXur2ql1PuQFiyw" alt="Balanced Diet nourishing paneer and herbed rice bowl" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/30 to-transparent"></div>
+              <div class="relative z-10 flex flex-col gap-gutter-xs p-gutter-lg text-on-obsidian">
+                <h3 class="font-headline text-headline-md" data-design-text-token="headline-md">Balanced Diet</h3>
+                <p class="font-body text-body-sm text-on-obsidian-muted" data-design-text-token="body-sm">Sustainable eating tailored for everyday vitality.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- On the Menu -->
+      <section id="menu" class="border-b border-outline-variant bg-surface-container-lowest py-gutter-xl md:py-section">
+        <div class="mx-auto max-w-7xl px-gutter-xl">
+          <div class="mb-gutter-xl flex flex-col gap-gutter-lg border-b-2 border-obsidian pb-gutter-lg md:flex-row md:items-end md:justify-between">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">
+                Season 01 · Macro-Calculated · High Protein
+              </span>
+              <h2 class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface" data-design-text-token="display-lg">
+                On the Menu.
+              </h2>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <div class="flex items-center gap-gutter-xs rounded-full border border-outline-variant bg-surface p-gutter-xs" role="tablist" aria-label="Filter dishes by meal time">
+                <button type="button" data-filter="all" class="menu-filter-btn rounded-full bg-obsidian px-gutter-md py-gutter-xs font-label text-label-sm text-on-obsidian uppercase transition-colors">All</button>
+                <button type="button" data-filter="breakfast" class="menu-filter-btn rounded-full px-gutter-md py-gutter-xs font-label text-label-sm text-on-surface-variant hover:text-on-surface uppercase transition-colors">Breakfast</button>
+                <button type="button" data-filter="lunch" class="menu-filter-btn rounded-full px-gutter-md py-gutter-xs font-label text-label-sm text-on-surface-variant hover:text-on-surface uppercase transition-colors">Lunch</button>
+                <button type="button" data-filter="dinner" class="menu-filter-btn rounded-full px-gutter-md py-gutter-xs font-label text-label-sm text-on-surface-variant hover:text-on-surface uppercase transition-colors">Dinner</button>
+              </div>
+
+              <button data-component-id="button-secondary-compact" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded-full border border-obsidian bg-obsidian px-gutter-lg py-gutter-sm text-on-obsidian transition-colors hover:bg-primary hover:text-on-primary hover:border-primary">
+                <span class="font-body text-label-lg" data-design-text-token="label-lg">Explore all 12 dishes</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-gutter-lg sm:grid-cols-2 lg:grid-cols-4 items-stretch" id="menu-grid">
+            <!-- Dish 01 -->
+            <article data-meal="breakfast" class="menu-card group flex h-full flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface transition-transform duration-300 hover:-translate-y-1">
+              <div class="relative aspect-video w-full overflow-hidden bg-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCK3lINLr9taJFc2PJ4pSqhHrLMXrbExLe7if_lvqngRm0kbkgQSL3mikoXKQlVNmoFL74R7tKa8gaXpn9ZrTOkR8SwdhqboEC7s7OMYnd_MGIf9SPTfT3laVY7jNThHllyO71ifsSM02uxil4dkGm_kG2NHnfn7bg3PVMACKvCqoFYSCnuvBgm-nMvfuUly9IM5HksDRB9KqMIK_d3H4d2sqF-BRgsoj1LXUPPZ7pAT2GnL9YYujH1Dw" alt="Moong Keema Dosa" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105">
+                <span class="absolute top-gutter-sm left-gutter-sm inline-flex items-center justify-center rounded-sm bg-primary px-gutter-sm py-gutter-xs font-label text-label-sm text-on-primary tabular-nums">01</span>
+              </div>
+              <div class="grid grid-cols-2 bg-obsidian text-on-obsidian">
+                <div class="py-gutter-sm px-gutter-md text-center border-r border-obsidian-border">
+                  <div class="font-label text-label-md text-primary tabular-nums">≈380</div>
+                  <div class="font-label text-label-sm text-on-obsidian-muted uppercase">KCAL</div>
+                </div>
+                <div class="py-gutter-sm px-gutter-md text-center">
+                  <div class="font-label text-label-md text-on-obsidian tabular-nums">≈33g</div>
+                  <div class="font-label text-label-sm text-on-obsidian-muted uppercase">PROTEIN</div>
+                </div>
+              </div>
+              <div class="flex flex-1 flex-col justify-between p-gutter-md">
+                <div>
+                  <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Moong Keema Dosa</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">Crisp lentil crepe with spiced soya keema and roasted tomato chutney</p>
+                </div>
+                <p class="font-label text-label-sm text-secondary uppercase mt-gutter-md">Breakfast · Vegetarian</p>
+              </div>
+            </article>
+
+            <!-- Dish 06 -->
+            <article data-meal="lunch" class="menu-card group flex h-full flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface transition-transform duration-300 hover:-translate-y-1">
+              <div class="relative aspect-video w-full overflow-hidden bg-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBbyiCY_oQkMtqiMTdFO2Bx4CYvEP953qWUwc4PRjZXrKfD-vTsqb2bIS8hWkezrVZJwxlL-p93Vy0dZYpfNhhdKROlYLAl0KtOKMItoHH74FEcM0HoO6iIke4a0CcqMeuNjZJdNMBGF4ypzKdqDAfEK5EEp51APTMkq9rp_iFeALwP6ebYSA13gJECC5Sd2DTXsc9FChkctbi2XQlsHPl9lt73MS5JuZ1MuHXYG8-wY8FgLJ3qvJVyLXd7" alt="Mexican Rice Bowl" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105">
+                <span class="absolute top-gutter-sm left-gutter-sm inline-flex items-center justify-center rounded-sm bg-primary px-gutter-sm py-gutter-xs font-label text-label-sm text-on-primary tabular-nums">06</span>
+              </div>
+              <div class="grid grid-cols-2 bg-obsidian text-on-obsidian">
+                <div class="py-gutter-sm px-gutter-md text-center border-r border-obsidian-border">
+                  <div class="font-label text-label-md text-primary tabular-nums">≈630</div>
+                  <div class="font-label text-label-sm text-on-obsidian-muted uppercase">KCAL</div>
+                </div>
+                <div class="py-gutter-sm px-gutter-md text-center">
+                  <div class="font-label text-label-md text-on-obsidian tabular-nums">≈40g</div>
+                  <div class="font-label text-label-sm text-on-obsidian-muted uppercase">PROTEIN</div>
+                </div>
+              </div>
+              <div class="flex flex-1 flex-col justify-between p-gutter-md">
+                <div>
+                  <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Mexican Rice Bowl</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">Grilled chicken &amp; creamy mushrooms over cilantro-lime rice</p>
+                </div>
+                <p class="font-label text-label-sm text-secondary uppercase mt-gutter-md">Lunch · Non-Veg</p>
+              </div>
+            </article>
+
+            <!-- Dish 08 -->
+            <article data-meal="lunch" class="menu-card group flex h-full flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface transition-transform duration-300 hover:-translate-y-1">
+              <div class="relative aspect-video w-full overflow-hidden bg-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJMUUkly09YwulhetHni4pkYHS14r-vWMRx6YiCkhGmfCy1DudWh74rC9otpBoFEsvmYClak_5K6Geaz2IQZhs1N-zBQC_I1T_IdwY4Ss7c_jFfGcj8L8Dh_0YrzSr93CTO9hclJ59_-Qq0jxofXM0iXeJp4NUV5og80QBAdhHrGiJEnohxJH07aaAlpEsGmzaXYSs34Y48TEvxOslpO_MJ0AHS-lVleRuUujYWwnKQ9V7fmrdRE0V-TM" alt="Spinach Corn Rice" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105">
+                <span class="absolute top-gutter-sm left-gutter-sm inline-flex items-center justify-center rounded-sm bg-primary px-gutter-sm py-gutter-xs font-label text-label-sm text-on-primary tabular-nums">08</span>
+              </div>
+              <div class="grid grid-cols-2 bg-obsidian text-on-obsidian">
+                <div class="py-gutter-sm px-gutter-md text-center border-r border-obsidian-border">
+                  <div class="font-label text-label-md text-primary tabular-nums">≈620</div>
+                  <div class="font-label text-label-sm text-on-obsidian-muted uppercase">KCAL</div>
+                </div>
+                <div class="py-gutter-sm px-gutter-md text-center">
+                  <div class="font-label text-label-md text-on-obsidian tabular-nums">≈30g</div>
+                  <div class="font-label text-label-sm text-on-obsidian-muted uppercase">PROTEIN</div>
+                </div>
+              </div>
+              <div class="flex flex-1 flex-col justify-between p-gutter-md">
+                <div>
+                  <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Spinach Corn Rice</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">Served with pepper-tossed veggies and seared paneer or egg thecha</p>
+                </div>
+                <p class="font-label text-label-sm text-secondary uppercase mt-gutter-md">Lunch · Veg &amp; Non-Veg</p>
+              </div>
+            </article>
+
+            <!-- Dish 12 -->
+            <article data-meal="dinner" class="menu-card group flex h-full flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface transition-transform duration-300 hover:-translate-y-1">
+              <div class="relative aspect-video w-full overflow-hidden bg-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB5ZJEbHABYS-N0ijipoSS9oYoZzKlgV6PGYOZGgn98gFGTRplEoMvstALZYYtLpnuBOgZePNmXQk-bqPP7W3z--NEtzndfItnjZGxLGxuqt89cGL6zG8yxgAxqKr--I9aa0VjK294IkQDVg9tVR3tjdTDC9AU6yZFgt_SFpybusaAdrSdqzfEoal7W4ZXPAFdO0g_m2AsPguOGXfJ4llrJqDKH1XilElbfEyNpibRw6uNSpg" alt="Artisanal Tacos" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105">
+                <span class="absolute top-gutter-sm left-gutter-sm inline-flex items-center justify-center rounded-sm bg-primary px-gutter-sm py-gutter-xs font-label text-label-sm text-on-primary tabular-nums">12</span>
+              </div>
+              <div class="grid grid-cols-2 bg-obsidian text-on-obsidian">
+                <div class="py-gutter-sm px-gutter-md text-center border-r border-obsidian-border">
+                  <div class="font-label text-label-md text-primary tabular-nums">≈470</div>
+                  <div class="font-label text-label-sm text-on-obsidian-muted uppercase">KCAL</div>
+                </div>
+                <div class="py-gutter-sm px-gutter-md text-center">
+                  <div class="font-label text-label-md text-on-obsidian tabular-nums">≈30g</div>
+                  <div class="font-label text-label-sm text-on-obsidian-muted uppercase">PROTEIN</div>
+                </div>
+              </div>
+              <div class="flex flex-1 flex-col justify-between p-gutter-md">
+                <div>
+                  <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Artisanal Tacos</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">Spiced chicken or paneer with avocado crema and pickled cabbage</p>
+                </div>
+                <p class="font-label text-label-sm text-secondary uppercase mt-gutter-md">Dinner · Veg &amp; Non-Veg</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Community: Dark Obsidian Contrast Band -->
+      <section id="community" class="bg-obsidian text-on-obsidian border-b border-obsidian-border py-gutter-xl md:py-section">
+        <div class="mx-auto max-w-7xl px-gutter-xl">
+          <div class="mb-gutter-xl flex flex-col items-center text-center gap-gutter-xs">
+            <span class="font-label text-label-sm text-primary uppercase" data-design-text-token="label-sm">Community Notes</span>
+            <h2 class="font-headline text-display-lg-mobile md:text-display-lg text-on-obsidian" data-design-text-token="display-lg">
+              Built for people who <span class="text-primary">show up daily.</span>
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 gap-gutter-lg md:grid-cols-3 items-stretch">
+            <article class="flex h-full flex-col justify-between gap-gutter-lg rounded-xl border border-obsidian-border bg-obsidian-elevated p-gutter-xl">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center gap-gutter-xs text-primary" aria-label="5 out of 5 stars">
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                </div>
+                <blockquote class="font-headline text-headline-sm text-on-obsidian text-pretty" data-design-text-token="headline-sm">
+                  “Finally, a daily meal service that respects real flavour. Every dish feels thoughtfully composed.”
+                </blockquote>
+              </div>
+              <div class="flex items-center gap-gutter-md border-t border-obsidian-border pt-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB-IydqU16DXw0LxmR0OI0aCv9kZyAvNw5q6SMAaF8PN_Op6ENxSWoR9xKwsPY6DzVhp70kYf5U_VmCRpOqh0gT6LJsnMJQtkODNVSfYm4c-nUPpjhEMLY8SVO0wwD1XdeTnxdX1HEARaRvjG1Z2GIExG82FdtmCY7ziLISKVYrQRIMfGRJ0tSjGOIgOQbPQVrFYvPyxR8WxBzPOH009y4L7U7B3liMZveZHbH36M6zDbB3mLz1gA" alt="Jordan L." class="h-12 w-12 rounded-full object-cover border border-obsidian-border">
+                <div>
+                  <p class="font-body text-title-md text-on-obsidian" data-design-text-token="title-md">Jordan L.</p>
+                  <p class="font-body text-body-sm text-on-obsidian-muted" data-design-text-token="body-sm">Graphic Designer</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="flex h-full flex-col justify-between gap-gutter-lg rounded-xl border border-obsidian-border bg-obsidian-elevated p-gutter-xl">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center gap-gutter-xs text-primary" aria-label="5 out of 5 stars">
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                </div>
+                <blockquote class="font-headline text-headline-sm text-on-obsidian text-pretty" data-design-text-token="headline-sm">
+                  “Consistent muscle gain without the monotony of plain chicken and rice. Fitopus makes discipline effortless.”
+                </blockquote>
+              </div>
+              <div class="flex items-center gap-gutter-md border-t border-obsidian-border pt-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDantJmXqWiJQ5WleSB-puhkCd6AU_LZxfy3YXDeCswF2QLJO8gwLE2ypP_hhlz759M383YtFZN_ZU9SaLkFE0jZi7RQTZ-d0KTd-hCYNzkKN1UtnZvVPJ-rzHsB8b46eWaGUkTGOzmVnBirnXMHhOiA7KzzD342qdHM9aSqT5Zda_ueVCEyUSMYzyiyCQFL8qr0YLr0yN_yqgPDf9rQspU8-HClD6tSeb8iEVEXE_qPdSEnaC5VQ" alt="Marcus T." class="h-12 w-12 rounded-full object-cover border border-obsidian-border">
+                <div>
+                  <p class="font-body text-title-md text-on-obsidian" data-design-text-token="title-md">Marcus T.</p>
+                  <p class="font-body text-body-sm text-on-obsidian-muted" data-design-text-token="body-sm">Personal Trainer</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="flex h-full flex-col justify-between gap-gutter-lg rounded-xl border border-obsidian-border bg-obsidian-elevated p-gutter-xl">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center gap-gutter-xs text-primary" aria-label="5 out of 5 stars">
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                </div>
+                <blockquote class="font-headline text-headline-sm text-on-obsidian text-pretty" data-design-text-token="headline-sm">
+                  “The convenience changed my weekdays, but the freshness is what keeps me subscribed month after month.”
+                </blockquote>
+              </div>
+              <div class="flex items-center gap-gutter-md border-t border-obsidian-border pt-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrARktKhQDShfCpxqrYuARERwQrmCUjNEuqgfV3wSS26hBDMiWlbbQdee_b3iMVUx8mSby5sen4k15gRDfE7aJqBid4tokI4WTQGd9ZVcqtZ2XyrKmI-hPtPedT9f3Jqc4a18UjgtxcRONs2FfcDe5f6Dr0e91JvDWOeDL85keYOwObgxvWynLS_-vtnBhuwXi8IK0km-Pt3PCXNYex7C9psy-dkXk1oS9vDETck7GJQkPtAAQSm" alt="Sarah K." class="h-12 w-12 rounded-full object-cover border border-obsidian-border">
+                <div>
+                  <p class="font-body text-title-md text-on-obsidian" data-design-text-token="title-md">Sarah K.</p>
+                  <p class="font-body text-body-sm text-on-obsidian-muted" data-design-text-token="body-sm">Yoga Instructor</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Roots by Fitopus Labs: Deep Botanical Pine -->
+      <section id="roots" class="bg-surface py-gutter-xl md:py-section">
+        <div class="mx-auto max-w-7xl px-gutter-xl">
+          <div class="grid grid-cols-1 items-center gap-gutter-xl rounded-xl bg-secondary p-gutter-xl text-on-secondary md:grid-cols-12">
+            <div class="flex flex-col items-start gap-gutter-md md:col-span-7">
+              <div class="inline-flex items-center gap-gutter-xs rounded-full bg-primary px-gutter-md py-gutter-xs text-on-primary">
+                <span class="inline-block h-2 w-2 rounded-full bg-on-primary"></span>
+                <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">New from Fitopus Labs</span>
+              </div>
+
+              <h2 class="font-headline text-display-lg-mobile md:text-display-lg text-on-secondary" data-design-text-token="display-lg">
+                Roots by Fitopus
+              </h2>
+
+              <p class="font-body text-body-lg text-secondary-container max-w-prose text-pretty" data-design-text-token="body-lg">
+                Urban hydroponic microgreens harvested at the peak cotyledon stage. Up to 40× concentrated phytonutrients, zero pesticides, and delivered same-day across Bengaluru.
+              </p>
+
+              <div class="w-full max-w-lg border-t border-on-secondary/20 pt-gutter-md mt-gutter-xs">
+                <p class="font-label text-label-sm text-primary uppercase mb-gutter-sm" data-design-text-token="label-sm">Seasonal Harvest Varieties</p>
+                <ul class="divide-y divide-on-secondary/15 font-label text-label-md text-secondary-container">
+                  <li class="flex items-center justify-between py-gutter-sm">
+                    <span class="text-on-secondary">Sunflower Greens</span>
+                    <span>Protein Rich</span>
+                  </li>
+                  <li class="flex items-center justify-between py-gutter-sm">
+                    <span class="text-on-secondary">Sweet Pea Shoots</span>
+                    <span>Vitamins A &amp; C</span>
+                  </li>
+                  <li class="flex items-center justify-between py-gutter-sm">
+                    <span class="text-on-secondary">Broccoli (Round Green)</span>
+                    <span>Sulforaphane</span>
+                  </li>
+                  <li class="flex items-center justify-between py-gutter-sm">
+                    <span class="text-on-secondary">Roots Signature Mix Box</span>
+                    <span class="text-primary">Chef Sampler</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+                <button type="button" class="inline-flex items-center gap-gutter-sm rounded-full bg-primary px-gutter-xl py-gutter-md text-on-primary transition-colors hover:bg-surface hover:text-on-surface active:scale-95">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">eco</span>
+                  <span class="font-body text-label-lg" data-design-text-token="label-lg">Explore 8 harvest varieties</span>
+                </button>
+                <span class="font-label text-label-sm text-secondary-container tabular-nums" data-design-text-token="label-sm">
+                  Fresh harvest boxes from ₹120 · WhatsApp Order
+                </span>
+              </div>
+            </div>
+
+            <div class="md:col-span-5">
+              <div class="aspect-[4/3] w-full overflow-hidden rounded-lg border border-on-secondary/20 bg-obsidian">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB_-KbTGvor9F-Wzavae-Zh_Z5ejE-hcZQndBGx9g-OipJZl4MOid3GX4lWT6OvCEjVETaWJJ2NyDTuL8kZonRGFnWZVntyJN55vXZVaYgfeqAIsDKqtKHm9hYb7V65j_5G20ndt6w0HoskSKnx5r6qKKzW04GIxz560Evdxxm3mbBHwMVuE5UdQq3Wf0akcG9UxDhHL4uG8ns0PCc-nFg8wWSMytATPrf1yhUzUGKeI4vrFIlZFeCkQ80" alt="Fresh hydroponic sunflower and pea shoot microgreens in ceramic tray" class="h-full w-full object-cover">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bold Brand Yellow Statement CTA -->
+      <section class="bg-primary text-on-primary py-gutter-xl md:py-section">
+        <div class="mx-auto flex max-w-5xl flex-col items-center gap-gutter-lg px-gutter-xl text-center">
+          <span class="font-label text-label-sm uppercase text-on-primary" data-design-text-token="label-sm">
+            10,000+ Daily Subscribers
+          </span>
+          <h2 class="font-display text-display-xl-mobile md:text-display-xl text-on-primary text-balance max-w-3xl" data-design-text-token="display-xl">
+            Ready to nourish your everyday?
+          </h2>
+          <p class="font-body text-body-lg text-on-primary max-w-lg text-pretty" data-design-text-token="body-lg">
+            Join thousands eating better every single day. Enjoy 20% off your first week.
+          </p>
+          <button type="button" class="mt-gutter-sm inline-flex items-center justify-center rounded-full bg-obsidian px-gutter-xl py-gutter-md text-on-obsidian transition-colors hover:bg-secondary hover:text-on-secondary active:scale-95">
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Start your subscription</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Dark Obsidian Footer -->
+    <footer class="border-t border-obsidian-border bg-obsidian py-gutter-xl text-on-obsidian">
+      <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-gutter-lg px-gutter-xl md:flex-row">
+        <div class="flex flex-col items-center gap-gutter-xs md:items-start">
+          <span class="font-display text-headline-md text-primary">Fitopus</span>
+          <p class="font-label text-label-sm text-on-obsidian-muted" data-design-text-token="label-sm">© 2026 Fitopus · Crafted Fresh Daily in Bengaluru.</p>
+        </div>
+
+        <nav class="flex flex-wrap items-center justify-center gap-gutter-lg" aria-label="Footer">
+          <a href="#" class="font-label text-label-sm text-on-obsidian-muted hover:text-on-obsidian uppercase transition-colors">Manifesto</a>
+          <a href="#" class="font-label text-label-sm text-on-obsidian-muted hover:text-on-obsidian uppercase transition-colors">Privacy Policy</a>
+          <a href="#" class="font-label text-label-sm text-on-obsidian-muted hover:text-on-obsidian uppercase transition-colors">Terms of Service</a>
+          <a href="#" class="font-label text-label-sm text-on-obsidian-muted hover:text-on-obsidian uppercase transition-colors">Contact Us</a>
+          <a href="#roots" class="font-label text-label-sm text-primary hover:text-on-obsidian uppercase transition-colors">Roots Microgreens</a>
+        </nav>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('.menu-filter-btn');
+      const cards = document.querySelectorAll('.menu-card');
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.getAttribute('data-filter');
+          buttons.forEach(function (b) {
+            b.classList.remove('bg-obsidian', 'text-on-obsidian');
+            b.classList.add('text-on-surface-variant');
+          });
+          btn.classList.add('bg-obsidian', 'text-on-obsidian');
+          btn.classList.remove('text-on-surface-variant');
+          cards.forEach(function (card) {
+            const meal = card.getAttribute('data-meal');
+            if (filter === 'all' || meal === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

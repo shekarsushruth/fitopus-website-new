@@ -8,143 +8,185 @@ interface SuccessScreenProps {
   onBackHome: () => void;
 }
 
-export default function SuccessScreen({ userProfile, subscription, onBackHome }: SuccessScreenProps) {
-  const currentGoal: PrimaryGoal = PRIMARY_GOALS.find(g => g.id === subscription.primaryGoalId) || PRIMARY_GOALS[0];
-  const currentDuration: PlanDuration = PLAN_DURATIONS.find(d => d.id === subscription.durationId) || PLAN_DURATIONS[1];
+export default function SuccessScreen({
+  userProfile,
+  subscription,
+  onBackHome,
+}: SuccessScreenProps) {
+  const currentGoal: PrimaryGoal =
+    PRIMARY_GOALS.find((g) => g.id === subscription.primaryGoalId) || PRIMARY_GOALS[0];
+  const currentDuration: PlanDuration =
+    PLAN_DURATIONS.find((d) => d.id === subscription.durationId) || PLAN_DURATIONS[1];
 
   return (
-    <div className="bg-surface text-on-surface font-body min-h-screen relative flex flex-col p-6 overflow-hidden">
-      {/* Top Bar */}
-      <nav className="w-full top-0 sticky z-50 glass-header border-b border-outline-variant/10 rounded-full mt-2 max-w-7xl mx-auto shadow-xs bg-surface/90 backdrop-blur-md">
-        <div className="flex justify-between items-center px-8 py-4">
-          <span className="text-2xl font-black text-on-surface tracking-tighter italic font-headline">
-            FitOpus
-          </span>
-          <button 
+    <div className="bg-surface text-on-surface font-body min-h-screen flex flex-col antialiased selection:bg-primary selection:text-on-primary">
+      {/* Dark Architectural Top Header */}
+      <header className="sticky top-0 z-50 border-b border-obsidian-border bg-obsidian/95 text-on-obsidian backdrop-blur-sm">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8 py-4">
+          <button
+            type="button"
             onClick={onBackHome}
-            className="text-xs font-bold uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors"
+            className="font-display text-2xl font-bold tracking-tight text-on-obsidian flex items-center gap-2 cursor-pointer"
+          >
+            <span className="inline-block h-3 w-3 rounded-full bg-primary" />
+            <span>Fitopus</span>
+          </button>
+          <button
+            type="button"
+            onClick={onBackHome}
+            className="font-label text-xs uppercase tracking-wider text-on-obsidian-muted hover:text-primary transition-colors cursor-pointer"
           >
             ← Back to Home
           </button>
         </div>
-      </nav>
+      </header>
 
       {/* Main Content */}
-      <main className="flex-grow flex items-center justify-center py-12 px-4 relative">
-        <div className="max-w-4xl w-full grid md:grid-cols-12 gap-8 items-center">
+      <main className="flex-1 flex items-center justify-center py-12 md:py-16 px-5 sm:px-8">
+        <div className="max-w-5xl w-full grid md:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Confirmation Message */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
             className="md:col-span-7 space-y-6"
           >
-            <div className="inline-flex items-center gap-2 bg-emerald-100 text-emerald-900 text-xs font-bold px-3 py-1 rounded-full">
-              <span className="material-symbols-outlined text-sm">check_circle</span>
-              Order Registered Successfully
+            <div className="inline-flex items-center gap-2 rounded-full bg-secondary text-on-secondary px-4 py-1.5">
+              <span className="material-symbols-outlined text-sm text-primary" aria-hidden="true">
+                check_circle
+              </span>
+              <span className="font-label text-xs font-semibold uppercase tracking-wider">
+                Order Registered Successfully
+              </span>
             </div>
 
-            <h1 className="text-4xl sm:text-6xl font-display font-extrabold text-on-surface tracking-tight leading-tight">
-              You're all set, <br />
-              <span className="text-secondary italic">{userProfile?.fullName || 'Health Seeker'}.</span>
+            <h1 className="font-display text-4xl sm:text-5xl md:text-[56px] md:leading-[60px] tracking-tight font-extrabold text-on-surface">
+              You&apos;re all set, <br />
+              <span className="underline decoration-primary decoration-4 underline-offset-4">
+                {userProfile?.fullName || 'Health Seeker'}.
+              </span>
             </h1>
 
-            <p className="text-base text-on-surface-variant font-medium leading-relaxed">
-              Your {currentGoal.name} subscription ({currentDuration.name}) has been received. Our culinary team will contact you via WhatsApp to finalize your delivery slot and kick off your first delivery.
+            <p className="font-body text-base text-on-surface-variant leading-7 max-w-xl">
+              Your {currentGoal.name} subscription ({currentDuration.name}) has been received. Our culinary team will contact you via WhatsApp to finalize your delivery slot and kick off your first morning drop.
             </p>
 
             {/* Next Steps Timeline */}
-            <div className="bg-surface-container-low rounded-2xl p-6 border border-outline-variant/20 space-y-4">
-              <h3 className="text-xs font-bold uppercase tracking-widest text-on-surface-variant">
-                What happens next?
-              </h3>
-              <div className="space-y-3 text-xs">
-                <div className="flex items-start gap-3">
-                  <span className="w-5 h-5 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-[10px] mt-0.5">1</span>
-                  <div>
-                    <strong className="block text-on-surface">Kitchen Queue Confirmation</strong>
-                    <span className="text-on-surface-variant">We verify your delivery address ({userProfile?.pincode || 'Bengaluru'}) and dietary quirks.</span>
+            <div className="rounded-3xl bg-surface-container-lowest p-6 sm:p-7 border border-outline-variant space-y-5">
+              <h2 className="font-label text-xs font-semibold uppercase tracking-wider text-secondary">
+                What Happens Next
+              </h2>
+              <div className="space-y-4 text-sm">
+                {[
+                  {
+                    num: '01',
+                    title: 'Kitchen Queue Confirmation',
+                    desc: `We verify your delivery address (${userProfile?.pincode || 'Bengaluru'}) and dietary preferences.`,
+                  },
+                  {
+                    num: '02',
+                    title: 'WhatsApp Dispatch Update',
+                    desc: "You'll receive an instant confirmation message with meal timing and payment details.",
+                  },
+                  {
+                    num: '03',
+                    title: 'First Morning Delivery',
+                    desc: 'Fresh meals arrive thermal-sealed at your doorstep before 8:30 AM.',
+                  },
+                ].map((item) => (
+                  <div key={item.num} className="flex items-start gap-3.5">
+                    <span className="inline-flex h-7 w-7 rounded-full bg-primary text-on-primary items-center justify-center font-label text-xs font-semibold shrink-0 mt-0.5 tabular-nums">
+                      {item.num}
+                    </span>
+                    <div>
+                      <strong className="font-headline font-bold block text-on-surface">
+                        {item.title}
+                      </strong>
+                      <span className="font-body text-xs sm:text-sm text-on-surface-variant">
+                        {item.desc}
+                      </span>
+                    </div>
                   </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <span className="w-5 h-5 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-[10px] mt-0.5">2</span>
-                  <div>
-                    <strong className="block text-on-surface">WhatsApp Dispatch Update</strong>
-                    <span className="text-on-surface-variant">You'll receive an instant confirmation text with meal timing details.</span>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <span className="w-5 h-5 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-[10px] mt-0.5">3</span>
-                  <div>
-                    <strong className="block text-on-surface">First Morning Delivery</strong>
-                    <span className="text-on-surface-variant">Fresh meals arrive thermal-sealed at your doorstep before 8:30 AM.</span>
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
 
-            <div className="pt-2 flex flex-col sm:flex-row gap-3">
-              <button 
+            <div className="pt-2 flex justify-center sm:justify-start">
+              <button
+                type="button"
                 onClick={onBackHome}
-                className="bg-on-surface text-surface py-4 px-8 rounded-full font-headline font-bold text-sm hover:scale-105 active:scale-95 transition-all shadow-md text-center"
+                className="w-full sm:w-auto rounded-full bg-obsidian text-on-obsidian py-4 px-8 font-body text-sm font-bold hover:bg-primary hover:text-on-primary transition-colors active:scale-95 text-center cursor-pointer"
               >
-                Return to FitOpus Home
+                Return to Fitopus Home
               </button>
             </div>
           </motion.div>
 
-          {/* Receipt Card */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
+          {/* Obsidian Receipt Card */}
+          <motion.aside
+            initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.2 }}
-            className="md:col-span-5 bg-[#0f172a] text-white p-6 rounded-3xl border border-white/10 space-y-4 shadow-xl text-xs"
+            transition={{ delay: 0.15, duration: 0.4 }}
+            className="md:col-span-5 rounded-3xl bg-obsidian text-on-obsidian p-6 sm:p-8 border border-obsidian-border space-y-5 text-xs"
           >
-            <div className="border-b border-white/10 pb-3 flex justify-between items-center">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Order Summary</span>
-              <span className="text-[10px] bg-white/10 text-emerald-400 px-2 py-0.5 rounded-full font-bold">Confirmed</span>
+            <div className="border-b border-obsidian-border pb-4 flex justify-between items-center gap-2">
+              <span className="font-label text-xs uppercase tracking-wider text-on-obsidian-muted">
+                Order Summary
+              </span>
+              <span className="rounded-full bg-primary px-3 py-0.5 font-label text-[10px] font-semibold uppercase tracking-wider text-on-primary">
+                Confirmed
+              </span>
             </div>
 
-            <div className="space-y-2 text-slate-300">
-              <div className="flex justify-between">
-                <span>Goal:</span>
-                <strong className="text-white">{currentGoal.name}</strong>
+            <div className="space-y-3 text-on-obsidian-muted">
+              <div className="flex justify-between gap-3">
+                <span>Goal</span>
+                <strong className="text-on-obsidian text-right">{currentGoal.name}</strong>
               </div>
-              <div className="flex justify-between">
-                <span>Plan:</span>
-                <strong className="text-white">{currentDuration.name}</strong>
+              <div className="flex justify-between gap-3">
+                <span>Plan</span>
+                <strong className="text-on-obsidian text-right">{currentDuration.name}</strong>
               </div>
-              <div className="flex justify-between">
-                <span>Meals / Day:</span>
-                <strong className="text-white">{subscription.mealsPerDay.join(', ')}</strong>
+              <div className="flex justify-between gap-3">
+                <span>Meals / Day</span>
+                <strong className="text-on-obsidian text-right">
+                  {subscription.mealsPerDay.join(', ')}
+                </strong>
               </div>
-              <div className="flex justify-between">
-                <span>Preference:</span>
-                <strong className="text-white">{subscription.dietaryPreference}</strong>
+              <div className="flex justify-between gap-3">
+                <span>Preference</span>
+                <strong className="text-on-obsidian text-right">
+                  {subscription.dietaryPreference}
+                </strong>
               </div>
-              <div className="flex justify-between">
-                <span>Contact:</span>
-                <strong className="text-white">{userProfile?.phoneNumber || '—'}</strong>
+              <div className="flex justify-between gap-3">
+                <span>Contact</span>
+                <strong className="text-on-obsidian tabular-nums">
+                  {userProfile?.phoneNumber || '—'}
+                </strong>
               </div>
-              <div className="flex justify-between">
-                <span>Pincode:</span>
-                <strong className="text-white">{userProfile?.pincode || '—'}</strong>
+              <div className="flex justify-between gap-3">
+                <span>Pincode</span>
+                <strong className="text-on-obsidian tabular-nums">
+                  {userProfile?.pincode || '—'}
+                </strong>
               </div>
             </div>
 
-            <div className="border-t border-white/10 pt-3">
+            <div className="border-t border-obsidian-border pt-4">
               <div className="flex justify-between items-baseline">
-                <span className="text-xs uppercase font-bold text-slate-400">Total Investment</span>
-                <span className="text-2xl font-headline font-black text-primary-fixed">
+                <span className="font-label text-xs uppercase tracking-wider text-on-obsidian-muted">
+                  Total Investment
+                </span>
+                <span className="font-display text-3xl font-extrabold text-primary tabular-nums">
                   ₹{subscription.totalInvestment}
                 </span>
               </div>
-              <span className="text-[10px] text-slate-400 block mt-0.5">
+              <span className="font-label text-[11px] text-on-obsidian-muted block mt-1">
                 All inclusive · Free doorstep delivery
               </span>
             </div>
-          </motion.div>
+          </motion.aside>
         </div>
       </main>
     </div>

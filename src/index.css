@@ -1,79 +1,83 @@
 @import "tailwindcss";
 
 @theme {
-  --font-headline: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
-  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-headline: "Bricolage Grotesque", sans-serif;
   --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-label: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-label: "JetBrains Mono", monospace;
 
-  /* FitOpus 2026–2027 Solar Yellow & Obsidian Editorial Palette */
-  --color-primary: #111111;
-  --color-on-primary: #ffffff;
-  --color-primary-container: #ffc815;
-  --color-on-primary-container: #111111;
-  --color-primary-fixed: #ffc815;
-  --color-primary-fixed-dim: #e5b200;
+  /* Fitopus Bold Geometric Sans Edition Palette */
+  --color-primary: #ffd43b;
+  --color-on-primary: #141310;
+  --color-primary-container: #ffd43b;
+  --color-on-primary-container: #141310;
+  --color-primary-fixed: #ffd43b;
+  --color-primary-fixed-dim: #e6bd28;
 
-  --color-secondary: #165b33;
-  --color-on-secondary: #ffffff;
-  --color-secondary-container: #e3f2e8;
-  --color-on-secondary-container: #124628;
+  --color-secondary: #1b3028;
+  --color-on-secondary: #f5f7f5;
+  --color-secondary-container: #d5e6de;
+  --color-on-secondary-container: #14261f;
 
-  --color-tertiary: #111111;
-  --color-on-tertiary: #ffffff;
-  --color-tertiary-container: #f3f0e8;
-  --color-on-tertiary-container: #111111;
+  --color-tertiary: #141310;
+  --color-on-tertiary: #faf7f0;
+  --color-tertiary-container: #f2ede2;
+  --color-on-tertiary-container: #141310;
 
-  --color-surface: #faf9f5;
-  --color-on-surface: #111111;
-  --color-surface-dim: #ece8de;
+  --color-surface: #faf7f0;
+  --color-on-surface: #141310;
+  --color-surface-dim: #eae3d4;
   --color-surface-bright: #ffffff;
   --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #f5f3ec;
-  --color-surface-container: #efece3;
-  --color-surface-container-high: #e7e3d8;
-  --color-surface-container-highest: #dfd9cb;
-  --color-surface-variant: #f2efe7;
-  --color-on-surface-variant: #57534e;
+  --color-surface-container-low: #f2ede2;
+  --color-surface-container: #eae3d4;
+  --color-surface-container-high: #e2d9c6;
+  --color-surface-container-highest: #d6cfc0;
+  --color-surface-variant: #eae3d4;
+  --color-on-surface-variant: #4e4a41;
 
-  --color-outline: #78716c;
-  --color-outline-variant: #e2ded3;
+  --color-outline: #7a7467;
+  --color-outline-variant: #d6cfc0;
 
-  --radius-lg: 1.5rem;
-  --radius-xl: 2rem;
+  --color-obsidian: #141310;
+  --color-obsidian-elevated: #1e1c17;
+  --color-obsidian-border: #333028;
+  --color-on-obsidian: #faf7f0;
+  --color-on-obsidian-muted: #c8c2b4;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 88px;
 }
 
 @layer base {
   body {
-    @apply bg-surface text-on-surface font-body antialiased;
+    @apply bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary;
   }
 }
 
 .material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
 }
 
+.material-symbols-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
 .glass-header {
-  @apply bg-[#FAF9F5]/90 backdrop-blur-xl;
-}
-
-@keyframes marqueeScroll {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-fitopus-marquee {
-  display: flex;
-  width: max-content;
-  animation: marqueeScroll 28s linear infinite;
-}
-
-.animate-fitopus-marquee:hover {
-  animation-play-state: paused;
+  @apply bg-obsidian/95 backdrop-blur-sm;
 }
 
 /* Variation 3: Editorial Greens Design Tokens */

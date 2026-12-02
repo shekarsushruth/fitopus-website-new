@@ -11,24 +11,44 @@ interface BuilderScreenProps {
   onViewMenu: () => void;
 }
 
-export default function BuilderScreen({ 
-  subscription, 
-  onUpdate, 
-  onSubscribe, 
+const MEAL_META: Record<MealType, { icon: string; desc: string; image: string }> = {
+  Breakfast: {
+    icon: 'breakfast_dining',
+    desc: 'Fresh high-protein morning start (7:30 – 8:30 AM delivery)',
+    image: '/assets/menu/01-moong-keema-dosa.jpg',
+  },
+  Lunch: {
+    icon: 'lunch_dining',
+    desc: 'Wholesome balanced midday fuel for office or home',
+    image: '/assets/menu/06-mexican-rice-bowl.jpg',
+  },
+  Dinner: {
+    icon: 'dinner_dining',
+    desc: 'Light, clean recovery dinner to prevent evening cravings',
+    image: '/assets/menu/12-tacos.jpg',
+  },
+};
+
+export default function BuilderScreen({
+  subscription,
+  onUpdate,
+  onSubscribe,
   onBackHome,
-  onViewMenu 
+  onViewMenu,
 }: BuilderScreenProps) {
   const [activeStep, setActiveStep] = useState<number>(1);
 
   const toggleMeal = (meal: MealType) => {
     const next = subscription.mealsPerDay.includes(meal)
-      ? subscription.mealsPerDay.filter(m => m !== meal)
+      ? subscription.mealsPerDay.filter((m) => m !== meal)
       : [...subscription.mealsPerDay, meal];
     if (next.length > 0) onUpdate({ mealsPerDay: next });
   };
 
-  const currentDuration: PlanDuration = PLAN_DURATIONS.find(d => d.id === subscription.durationId) || PLAN_DURATIONS[1];
-  const currentGoal: PrimaryGoal = PRIMARY_GOALS.find(g => g.id === subscription.primaryGoalId) || PRIMARY_GOALS[0];
+  const currentDuration: PlanDuration =
+    PLAN_DURATIONS.find((d) => d.id === subscription.durationId) || PLAN_DURATIONS[1];
+  const currentGoal: PrimaryGoal =
+    PRIMARY_GOALS.find((g) => g.id === subscription.primaryGoalId) || PRIMARY_GOALS[0];
 
   const days = currentDuration.days;
   const mealCount = subscription.mealsPerDay.length;
@@ -36,89 +56,115 @@ export default function BuilderScreen({
   const perDayCost = Math.round(perMealRate * mealCount);
 
   const STEPS = [
-    { num: 1, title: 'Your Goal', subtitle: currentGoal.name },
-    { num: 2, title: 'Meals / Day', subtitle: `${mealCount} selected` },
-    { num: 3, title: 'Duration', subtitle: currentDuration.name },
-    { num: 4, title: 'Review & Order', subtitle: `₹${subscription.totalInvestment}` },
+    { num: 1, code: '01', title: 'Your Goal', subtitle: currentGoal.name },
+    { num: 2, code: '02', title: 'Meals / Day', subtitle: `${mealCount} selected` },
+    { num: 3, code: '03', title: 'Duration', subtitle: currentDuration.name },
+    { num: 4, code: '04', title: 'Review & Order', subtitle: `₹${subscription.totalInvestment}` },
   ];
 
   return (
-    <div className="bg-surface text-on-surface font-body min-h-screen pb-28 lg:pb-16">
-      {/* Top Header */}
-      <nav className="fixed top-0 w-full z-50 glass-header border-b border-outline-variant/10 bg-surface/90 backdrop-blur-md">
-        <div className="flex justify-between items-center px-6 md:px-12 py-4 max-w-7xl mx-auto">
-          <div className="flex items-center gap-3">
+    <div className="bg-surface text-on-surface font-body min-h-screen flex flex-col pb-24 lg:pb-16 antialiased selection:bg-primary selection:text-on-primary">
+      {/* Dark Architectural Top Header */}
+      <header className="sticky top-0 z-50 border-b border-obsidian-border bg-obsidian/95 text-on-obsidian backdrop-blur-sm">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8 py-4 gap-4">
+          <div className="flex items-center gap-3 shrink-0">
             <button
+              type="button"
               onClick={onBackHome}
-              className="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center hover:bg-surface-container-highest transition-colors"
+              className="h-9 w-9 rounded-full border border-obsidian-border bg-obsidian-elevated flex items-center justify-center text-on-obsidian hover:border-primary hover:text-primary transition-colors cursor-pointer"
               title="Back to Home"
+              aria-label="Back to Home"
             >
-              <span className="material-symbols-outlined text-lg">arrow_back</span>
+              <span className="material-symbols-outlined text-lg" aria-hidden="true">
+                arrow_back
+              </span>
             </button>
-            <span className="text-2xl font-black text-on-surface italic font-headline tracking-tighter">
-              FitOpus
-            </span>
+            <button
+              type="button"
+              onClick={onBackHome}
+              className="font-display text-2xl font-bold tracking-tight text-on-obsidian flex items-center gap-2 cursor-pointer whitespace-nowrap"
+            >
+              <span className="inline-block h-3 w-3 rounded-full bg-primary" />
+              <span>Fitopus</span>
+            </button>
           </div>
 
-          <div className="flex items-center gap-4">
-            <button 
+          <div className="flex items-center gap-3 sm:gap-5 shrink-0">
+            <button
+              type="button"
               onClick={onViewMenu}
-              className="text-xs font-bold uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors"
+              className="font-label text-xs uppercase tracking-wider text-on-obsidian-muted hover:text-primary transition-colors whitespace-nowrap cursor-pointer"
             >
               View Menu
             </button>
             <button
+              type="button"
               onClick={onSubscribe}
-              className="bg-primary-container text-on-primary-container font-headline font-bold text-xs px-5 py-2 rounded-full hover:scale-105 active:scale-95 transition-all shadow-xs"
+              className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 sm:px-5 py-2 text-on-primary font-body text-xs sm:text-sm font-bold hover:bg-surface hover:text-on-surface transition-colors active:scale-95 whitespace-nowrap cursor-pointer"
             >
-              Continue to Order →
+              <span>Checkout</span>
+              <span className="material-symbols-outlined text-sm" aria-hidden="true">
+                arrow_forward
+              </span>
             </button>
           </div>
         </div>
-      </nav>
+      </header>
 
-      {/* Main Container */}
-      <main className="pt-24 px-6 max-w-7xl mx-auto">
-        {/* Step Progress Tracker */}
-        <div className="mb-10 pt-4">
-          <div className="max-w-3xl mx-auto">
-            <div className="flex items-center justify-between relative">
-              <div className="absolute top-1/2 left-0 right-0 h-0.5 bg-outline-variant/30 -translate-y-1/2 -z-1" />
-              {STEPS.map((s) => {
-                const isCompleted = activeStep > s.num;
-                const isCurrent = activeStep === s.num;
-                return (
-                  <button
-                    key={s.num}
-                    onClick={() => setActiveStep(s.num)}
-                    className="flex flex-col items-center group relative z-10 focus:outline-none"
-                  >
-                    <div className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
-                      isCompleted 
-                        ? 'bg-emerald-600 text-white' 
-                        : isCurrent 
-                        ? 'bg-on-surface text-surface ring-4 ring-primary-container' 
-                        : 'bg-surface-container border border-outline-variant text-on-surface-variant'
-                    }`}>
-                      {isCompleted ? '✓' : s.num}
-                    </div>
-                    <span className="mt-2 text-xs font-bold hidden sm:block text-on-surface">
-                      {s.title}
+      {/* Architectural Dark Step Bar */}
+      <div className="bg-obsidian text-on-obsidian border-b border-obsidian-border">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 py-5">
+          <div className="grid grid-cols-4 gap-2 sm:gap-4 max-w-3xl">
+            {STEPS.map((s) => {
+              const isCompleted = activeStep > s.num;
+              const isCurrent = activeStep === s.num;
+              return (
+                <button
+                  key={s.num}
+                  type="button"
+                  onClick={() => setActiveStep(s.num)}
+                  className={`flex flex-col items-start rounded-xl border p-2.5 sm:p-3.5 text-left transition-all cursor-pointer ${
+                    isCurrent
+                      ? 'border-primary bg-obsidian-elevated'
+                      : isCompleted
+                      ? 'border-obsidian-border bg-obsidian-elevated/60 hover:border-primary/50'
+                      : 'border-obsidian-border/60 bg-transparent hover:border-obsidian-border'
+                  }`}
+                >
+                  <div className="flex items-center justify-between w-full mb-1">
+                    <span
+                      className={`font-label text-[11px] font-semibold tabular-nums ${
+                        isCurrent ? 'text-primary' : isCompleted ? 'text-secondary-container' : 'text-on-obsidian-muted'
+                      }`}
+                    >
+                      {s.code}
                     </span>
-                    <span className="text-[10px] text-on-surface-variant/70 hidden sm:block">
-                      {s.subtitle}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+                    {isCompleted && (
+                      <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-primary text-on-primary">
+                        <span className="material-symbols-outlined text-[11px] font-bold" aria-hidden="true">
+                          check
+                        </span>
+                      </span>
+                    )}
+                  </div>
+                  <span className="font-headline text-xs sm:text-sm font-bold text-on-obsidian truncate w-full">
+                    {s.title}
+                  </span>
+                  <span className="font-label text-[10px] text-on-obsidian-muted truncate w-full hidden sm:block mt-0.5 tabular-nums">
+                    {s.subtitle}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
+      </div>
 
-        {/* Builder Two-Column Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      {/* Main Workspace */}
+      <main className="flex-1 mx-auto w-full max-w-7xl px-5 sm:px-8 pt-10 pb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Main Configuration Panels */}
-          <div className="lg:col-span-8 space-y-12">
+          <div className="lg:col-span-8">
             <AnimatePresence mode="wait">
               {/* STEP 1: GOAL */}
               {activeStep === 1 && (
@@ -127,63 +173,93 @@ export default function BuilderScreen({
                   initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: 10 }}
+                  transition={{ duration: 0.22 }}
                   className="space-y-6"
                 >
-                  <div>
-                    <span className="text-xs font-bold uppercase tracking-widest text-secondary block mb-1">Step 1 of 4</span>
-                    <h2 className="text-2xl sm:text-4xl font-headline font-black text-on-surface">
+                  <div className="border-b border-outline-variant pb-5">
+                    <span className="font-label text-xs font-medium uppercase tracking-wider text-secondary block mb-1.5">
+                      Step 01 of 04 · Goal Calibration
+                    </span>
+                    <h1 className="font-headline text-3xl sm:text-4xl font-extrabold tracking-tight text-on-surface">
                       What is your primary fitness goal?
-                    </h2>
-                    <p className="text-sm text-on-surface-variant mt-1">
+                    </h1>
+                    <p className="font-body text-sm sm:text-[15px] text-on-surface-variant mt-1.5">
                       Our chefs calibrate daily portions and protein ratios based on your selected target.
                     </p>
                   </div>
 
-                  <div className="grid sm:grid-cols-2 gap-4">
+                  <div className="grid sm:grid-cols-3 gap-4">
                     {PRIMARY_GOALS.map((goal) => {
                       const isSelected = subscription.primaryGoalId === goal.id;
+                      const bestRate = getPerMealRate(goal.id, '2week');
                       return (
                         <button
                           key={goal.id}
-                          onClick={() => {
-                            onUpdate({ primaryGoalId: goal.id });
-                          }}
-                          className={`p-5 rounded-2xl text-left border-2 transition-all flex flex-col justify-between ${
+                          type="button"
+                          onClick={() => onUpdate({ primaryGoalId: goal.id })}
+                          className={`group rounded-3xl overflow-hidden text-left border-2 transition-all flex flex-col justify-between cursor-pointer ${
                             isSelected
-                              ? 'border-primary bg-primary-container/20 shadow-md ring-2 ring-primary/20'
-                              : 'border-outline-variant/30 bg-surface-container-low hover:border-outline-variant'
+                              ? 'border-obsidian bg-surface-container-lowest shadow-md ring-2 ring-primary'
+                              : 'border-outline-variant bg-surface-container-lowest hover:border-obsidian/50'
                           }`}
                         >
                           <div>
-                            <div className="flex justify-between items-center mb-2">
-                              <span className="text-xs font-bold uppercase tracking-wider text-secondary">
-                                ~{goal.kcal} kcal
-                              </span>
-                              <div className={`w-5 h-5 rounded-full flex items-center justify-center border ${
-                                isSelected ? 'bg-on-surface text-surface border-on-surface' : 'border-outline-variant'
-                              }`}>
-                                {isSelected && <span className="material-symbols-outlined text-xs font-black">check</span>}
+                            <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-container">
+                              <img
+                                src={goal.imageUrl}
+                                alt={goal.name}
+                                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                              />
+                              <div className="absolute top-2.5 right-2.5">
+                                <div
+                                  className={`h-6 w-6 rounded-full flex items-center justify-center border transition-colors ${
+                                    isSelected
+                                      ? 'bg-primary text-on-primary border-obsidian'
+                                      : 'bg-obsidian/70 text-on-obsidian border-obsidian-border'
+                                  }`}
+                                >
+                                  {isSelected && (
+                                    <span className="material-symbols-outlined text-sm font-bold" aria-hidden="true">
+                                      check
+                                    </span>
+                                  )}
+                                </div>
                               </div>
+                              <span className="absolute bottom-2.5 left-2.5 rounded bg-obsidian/90 px-2.5 py-0.5 font-label text-[11px] font-semibold text-primary tabular-nums">
+                                From ₹{bestRate}/meal
+                              </span>
                             </div>
-                            <h3 className="text-lg font-headline font-bold text-on-surface">{goal.name}</h3>
-                            <p className="text-xs text-on-surface-variant mt-1 leading-relaxed">{goal.description}</p>
+
+                            <div className="p-5">
+                              <span className="font-label text-[11px] uppercase tracking-wider text-secondary block mb-1 tabular-nums">
+                                ~{goal.kcal} kcal / day
+                              </span>
+                              <h2 className="font-headline text-xl font-bold text-on-surface">{goal.name}</h2>
+                              <p className="font-body text-xs leading-5 text-on-surface-variant mt-1.5">
+                                {goal.description}
+                              </p>
+                            </div>
                           </div>
-                          <div className="mt-4 pt-2 border-t border-outline-variant/20 flex justify-between text-xs font-bold text-on-surface-variant">
-                            <span>Protein</span>
-                            <span className="text-on-surface">{goal.protein}</span>
+
+                          <div className="mx-5 mb-5 pt-3 border-t border-outline-variant/60 flex justify-between items-center font-label text-[11px]">
+                            <span className="text-on-surface-variant uppercase">Protein</span>
+                            <span className="font-semibold text-on-surface tabular-nums">{goal.protein}</span>
                           </div>
                         </button>
                       );
                     })}
                   </div>
 
-                  <div className="pt-4 flex justify-end">
+                  <div className="pt-4 flex justify-center sm:justify-end">
                     <button
+                      type="button"
                       onClick={() => setActiveStep(2)}
-                      className="bg-on-surface text-surface px-8 py-3.5 rounded-full font-headline font-bold text-sm hover:scale-105 active:scale-95 transition-all flex items-center gap-2"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-obsidian px-8 py-4 text-on-obsidian font-body text-sm font-bold hover:bg-primary hover:text-on-primary transition-colors active:scale-95 cursor-pointer"
                     >
                       <span>Next: Select Meals</span>
-                      <span className="material-symbols-outlined text-base">arrow_forward</span>
+                      <span className="material-symbols-outlined text-base" aria-hidden="true">
+                        arrow_forward
+                      </span>
                     </button>
                   </div>
                 </motion.section>
@@ -196,70 +272,94 @@ export default function BuilderScreen({
                   initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: 10 }}
+                  transition={{ duration: 0.22 }}
                   className="space-y-6"
                 >
-                  <div>
-                    <span className="text-xs font-bold uppercase tracking-widest text-secondary block mb-1">Step 2 of 4</span>
-                    <h2 className="text-2xl sm:text-4xl font-headline font-black text-on-surface">
+                  <div className="border-b border-outline-variant pb-5">
+                    <span className="font-label text-xs font-medium uppercase tracking-wider text-secondary block mb-1.5">
+                      Step 02 of 04 · Daily Cadence
+                    </span>
+                    <h1 className="font-headline text-3xl sm:text-4xl font-extrabold tracking-tight text-on-surface">
                       Which meals should we prepare for you?
-                    </h2>
-                    <p className="text-sm text-on-surface-variant mt-1">
-                      Choose which meals you'd like delivered daily. You can select any combination.
+                    </h1>
+                    <p className="font-body text-sm sm:text-[15px] text-on-surface-variant mt-1.5">
+                      Select any combination of daily meals. At least 1 meal must remain selected.
                     </p>
                   </div>
 
-                  <div className="space-y-3">
+                  <div className="space-y-3.5">
                     {(['Breakfast', 'Lunch', 'Dinner'] as MealType[]).map((meal) => {
                       const isSelected = subscription.mealsPerDay.includes(meal);
+                      const meta = MEAL_META[meal];
                       return (
                         <button
                           key={meal}
+                          type="button"
                           onClick={() => toggleMeal(meal)}
-                          className={`w-full p-5 rounded-2xl border-2 flex items-center justify-between transition-all ${
+                          className={`w-full p-4 sm:p-5 rounded-3xl border-2 flex items-center justify-between gap-4 transition-all cursor-pointer ${
                             isSelected
-                              ? 'border-primary bg-primary-container/20 shadow-xs'
-                              : 'border-outline-variant/30 bg-surface-container-low hover:bg-surface-container'
+                              ? 'border-obsidian bg-surface-container-lowest shadow-sm ring-2 ring-primary'
+                              : 'border-outline-variant bg-surface-container-lowest hover:border-obsidian/40'
                           }`}
                         >
-                          <div className="flex items-center gap-4">
-                            <div className="w-12 h-12 rounded-xl bg-surface flex items-center justify-center border border-outline-variant/20">
-                              <span className="material-symbols-outlined text-2xl text-on-surface">
-                                {meal === 'Breakfast' ? 'breakfast_dining' : meal === 'Lunch' ? 'lunch_dining' : 'dinner_dining'}
-                              </span>
+                          <div className="flex items-center gap-4 min-w-0">
+                            <div className="h-16 w-20 sm:h-18 sm:w-24 rounded-2xl overflow-hidden bg-surface-container shrink-0 border border-outline-variant">
+                              <img
+                                src={meta.image}
+                                alt={meal}
+                                className="h-full w-full object-cover"
+                              />
                             </div>
-                            <div className="text-left">
-                              <h3 className="text-base font-headline font-bold text-on-surface">{meal}</h3>
-                              <p className="text-xs text-on-surface-variant">
-                                {meal === 'Breakfast' && 'Fresh high-protein morning start (7:30 - 8:30 AM delivery)'}
-                                {meal === 'Lunch' && 'Wholesome balanced midday fuel for office or home'}
-                                {meal === 'Dinner' && 'Light, clean recovery dinner to prevent evening bingeing'}
+                            <div className="text-left min-w-0">
+                              <div className="flex items-center gap-2">
+                                <span className="material-symbols-outlined text-lg text-secondary" aria-hidden="true">
+                                  {meta.icon}
+                                </span>
+                                <h2 className="font-headline text-lg sm:text-xl font-bold text-on-surface">
+                                  {meal}
+                                </h2>
+                              </div>
+                              <p className="font-body text-xs sm:text-sm text-on-surface-variant mt-1">
+                                {meta.desc}
                               </p>
                             </div>
                           </div>
 
-                          <div className={`w-6 h-6 rounded-full flex items-center justify-center border ${
-                            isSelected ? 'bg-on-surface text-surface border-on-surface' : 'border-outline-variant bg-surface'
-                          }`}>
-                            {isSelected && <span className="material-symbols-outlined text-sm font-black">check</span>}
+                          <div
+                            className={`h-7 w-7 rounded-full flex items-center justify-center border-2 shrink-0 transition-colors ${
+                              isSelected
+                                ? 'bg-primary text-on-primary border-obsidian'
+                                : 'border-outline-variant bg-surface'
+                            }`}
+                          >
+                            {isSelected && (
+                              <span className="material-symbols-outlined text-sm font-bold" aria-hidden="true">
+                                check
+                              </span>
+                            )}
                           </div>
                         </button>
                       );
                     })}
                   </div>
 
-                  <div className="pt-4 flex justify-between items-center">
+                  <div className="pt-4 flex flex-col-reverse sm:flex-row justify-between items-center gap-3">
                     <button
+                      type="button"
                       onClick={() => setActiveStep(1)}
-                      className="text-xs font-bold uppercase tracking-wider text-on-surface-variant hover:text-on-surface"
+                      className="font-label text-xs uppercase tracking-wider text-on-surface-variant hover:text-on-surface py-2 cursor-pointer"
                     >
-                      ← Back
+                      ← Back to Goal
                     </button>
                     <button
+                      type="button"
                       onClick={() => setActiveStep(3)}
-                      className="bg-on-surface text-surface px-8 py-3.5 rounded-full font-headline font-bold text-sm hover:scale-105 active:scale-95 transition-all flex items-center gap-2"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-obsidian px-8 py-4 text-on-obsidian font-body text-sm font-bold hover:bg-primary hover:text-on-primary transition-colors active:scale-95 cursor-pointer"
                     >
                       <span>Next: Select Duration</span>
-                      <span className="material-symbols-outlined text-base">arrow_forward</span>
+                      <span className="material-symbols-outlined text-base" aria-hidden="true">
+                        arrow_forward
+                      </span>
                     </button>
                   </div>
                 </motion.section>
@@ -272,15 +372,18 @@ export default function BuilderScreen({
                   initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: 10 }}
+                  transition={{ duration: 0.22 }}
                   className="space-y-6"
                 >
-                  <div>
-                    <span className="text-xs font-bold uppercase tracking-widest text-secondary block mb-1">Step 3 of 4</span>
-                    <h2 className="text-2xl sm:text-4xl font-headline font-black text-on-surface">
+                  <div className="border-b border-outline-variant pb-5">
+                    <span className="font-label text-xs font-medium uppercase tracking-wider text-secondary block mb-1.5">
+                      Step 03 of 04 · Subscription Window
+                    </span>
+                    <h1 className="font-headline text-3xl sm:text-4xl font-extrabold tracking-tight text-on-surface">
                       How long would you like to try it?
-                    </h2>
-                    <p className="text-sm text-on-surface-variant mt-1">
-                      Start small with our risk-free 3-day trial or kick off a full workweek habit.
+                    </h1>
+                    <p className="font-body text-sm sm:text-[15px] text-on-surface-variant mt-1.5">
+                      Start with a risk-free 3-day trial or lock in a Mon–Fri workweek rhythm. Same price for Veg &amp; Non-Veg.
                     </p>
                   </div>
 
@@ -293,34 +396,37 @@ export default function BuilderScreen({
                       return (
                         <button
                           key={dur.id}
+                          type="button"
                           onClick={() => onUpdate({ durationId: dur.id })}
-                          className={`relative p-5 rounded-2xl text-left border-2 transition-all flex flex-col justify-between ${
+                          className={`relative p-6 rounded-3xl text-left border-2 transition-all flex flex-col justify-between cursor-pointer ${
                             isSelected
-                              ? 'border-primary bg-primary-container/20 shadow-md ring-2 ring-primary/20'
-                              : 'border-outline-variant/30 bg-surface-container-low hover:border-outline-variant'
+                              ? 'border-obsidian bg-surface-container-lowest shadow-md ring-2 ring-primary'
+                              : 'border-outline-variant bg-surface-container-lowest hover:border-obsidian/40'
                           }`}
                         >
                           {dur.badge && (
-                            <span className="absolute -top-2.5 right-4 bg-on-surface text-surface text-[9px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full shadow-xs">
+                            <span className="inline-flex self-start rounded-full bg-primary px-3 py-0.5 font-label text-[10px] font-semibold uppercase tracking-wider text-on-primary mb-3">
                               {dur.badge}
                             </span>
                           )}
                           <div>
-                            <span className="text-xs font-bold text-secondary uppercase tracking-wider block mb-1">
+                            <span className="font-label text-[11px] font-medium text-secondary uppercase tracking-wider block mb-1">
                               {dur.subtitle}
                             </span>
-                            <h3 className="text-lg font-headline font-bold text-on-surface mb-2">{dur.name}</h3>
-                            <p className="text-xs text-on-surface-variant">
+                            <h2 className="font-headline text-xl font-bold text-on-surface mb-2">
+                              {dur.name}
+                            </h2>
+                            <p className="font-body text-xs text-on-surface-variant tabular-nums">
                               {dur.days} delivery days · {mealCount * dur.days} total meals
                             </p>
                           </div>
 
-                          <div className="mt-6 pt-3 border-t border-outline-variant/20">
-                            <span className="text-2xl font-headline font-black text-on-surface block">
+                          <div className="mt-6 pt-4 border-t border-outline-variant/60">
+                            <span className="font-display text-3xl font-extrabold text-on-surface block tabular-nums">
                               ₹{price}
                             </span>
-                            <span className="text-[10px] text-on-surface-variant font-medium">
-                              ₹{planPerDayCost}/day (₹{Math.round(planRate)}/meal)
+                            <span className="font-label text-[11px] text-on-surface-variant block mt-1 tabular-nums">
+                              ₹{planPerDayCost}/day · ₹{Math.round(planRate)}/meal
                             </span>
                           </div>
                         </button>
@@ -328,19 +434,23 @@ export default function BuilderScreen({
                     })}
                   </div>
 
-                  <div className="pt-4 flex justify-between items-center">
+                  <div className="pt-4 flex flex-col-reverse sm:flex-row justify-between items-center gap-3">
                     <button
+                      type="button"
                       onClick={() => setActiveStep(2)}
-                      className="text-xs font-bold uppercase tracking-wider text-on-surface-variant hover:text-on-surface"
+                      className="font-label text-xs uppercase tracking-wider text-on-surface-variant hover:text-on-surface py-2 cursor-pointer"
                     >
-                      ← Back
+                      ← Back to Meals
                     </button>
                     <button
+                      type="button"
                       onClick={() => setActiveStep(4)}
-                      className="bg-on-surface text-surface px-8 py-3.5 rounded-full font-headline font-bold text-sm hover:scale-105 active:scale-95 transition-all flex items-center gap-2"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-obsidian px-8 py-4 text-on-obsidian font-body text-sm font-bold hover:bg-primary hover:text-on-primary transition-colors active:scale-95 cursor-pointer"
                     >
-                      <span>Next: Final Review</span>
-                      <span className="material-symbols-outlined text-base">arrow_forward</span>
+                      <span>Next: Dietary &amp; Review</span>
+                      <span className="material-symbols-outlined text-base" aria-hidden="true">
+                        arrow_forward
+                      </span>
                     </button>
                   </div>
                 </motion.section>
@@ -353,38 +463,59 @@ export default function BuilderScreen({
                   initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: 10 }}
+                  transition={{ duration: 0.22 }}
                   className="space-y-6"
                 >
-                  <div>
-                    <span className="text-xs font-bold uppercase tracking-widest text-secondary block mb-1">Step 4 of 4</span>
-                    <h2 className="text-2xl sm:text-4xl font-headline font-black text-on-surface">
-                      Dietary preference & final review
-                    </h2>
-                    <p className="text-sm text-on-surface-variant mt-1">
-                      Choose vegetarian or non-vegetarian preparations.
+                  <div className="border-b border-outline-variant pb-5">
+                    <span className="font-label text-xs font-medium uppercase tracking-wider text-secondary block mb-1.5">
+                      Step 04 of 04 · Preference &amp; Review
+                    </span>
+                    <h1 className="font-headline text-3xl sm:text-4xl font-extrabold tracking-tight text-on-surface">
+                      Dietary preference &amp; final review
+                    </h1>
+                    <p className="font-body text-sm sm:text-[15px] text-on-surface-variant mt-1.5">
+                      Choose Vegetarian or Non-Vegetarian preparations—pricing stays identical either way.
                     </p>
                   </div>
 
                   {/* Dietary Selector */}
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid sm:grid-cols-2 gap-4">
                     {(['Vegetarian', 'Non-Vegetarian'] as const).map((pref) => {
                       const isSelected = subscription.dietaryPreference === pref;
                       return (
                         <button
                           key={pref}
+                          type="button"
                           onClick={() => onUpdate({ dietaryPreference: pref })}
-                          className={`p-5 rounded-2xl border-2 text-left transition-all ${
+                          className={`p-6 rounded-3xl border-2 text-left transition-all cursor-pointer ${
                             isSelected
-                              ? 'border-primary bg-primary-container text-on-primary-container font-bold shadow-xs'
-                              : 'border-outline-variant/30 bg-surface-container-low text-on-surface'
+                              ? 'border-obsidian bg-primary text-on-primary shadow-sm'
+                              : 'border-outline-variant bg-surface-container-lowest text-on-surface hover:border-obsidian/40'
                           }`}
                         >
-                          <div className="flex items-center gap-2 mb-1">
-                            <span className={`w-3 h-3 rounded-full ${pref === 'Vegetarian' ? 'bg-emerald-600' : 'bg-amber-600'}`} />
-                            <h3 className="text-base font-headline font-bold">{pref}</h3>
+                          <div className="flex items-center justify-between gap-2 mb-2">
+                            <div className="flex items-center gap-2">
+                              <span
+                                className={`h-3 w-3 rounded-full ${
+                                  pref === 'Vegetarian' ? 'bg-secondary' : 'bg-obsidian'
+                                }`}
+                              />
+                              <h2 className="font-headline text-xl font-bold">{pref}</h2>
+                            </div>
+                            <span
+                              className={`font-label text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
+                                isSelected
+                                  ? 'bg-obsidian text-primary'
+                                  : 'bg-surface-container-low text-on-surface-variant'
+                              }`}
+                            >
+                              Same Price
+                            </span>
                           </div>
-                          <p className="text-xs opacity-80">
-                            {pref === 'Vegetarian' ? '100% plant & dairy proteins (Paneer, Tofu, Legumes)' : 'High quality lean chicken, eggs, and seafood'}
+                          <p className={`font-body text-xs leading-5 ${isSelected ? 'text-on-primary/85' : 'text-on-surface-variant'}`}>
+                            {pref === 'Vegetarian'
+                              ? '100% plant & dairy proteins (Paneer, Tofu, Sprouts, Legumes) prepared in a segregated vegetarian line.'
+                              : 'High-quality lean chicken, eggs, and protein-balanced chef bowls with full macro precision.'}
                           </p>
                         </button>
                       );
@@ -392,44 +523,64 @@ export default function BuilderScreen({
                   </div>
 
                   {/* Complete Plan Summary Card */}
-                  <div className="bg-surface-container-low rounded-2xl p-6 border border-outline-variant/20 space-y-4">
-                    <h3 className="text-xs font-bold uppercase tracking-widest text-on-surface-variant">
+                  <div className="rounded-3xl bg-surface-container-lowest p-6 border border-outline-variant space-y-4">
+                    <h3 className="font-label text-xs font-semibold uppercase tracking-wider text-secondary">
                       Your Customized Subscription
                     </h3>
                     <div className="grid sm:grid-cols-3 gap-4 text-xs">
-                      <div>
-                        <span className="text-on-surface-variant/70 block">Fitness Goal</span>
-                        <span className="font-bold text-on-surface text-sm">{currentGoal.name}</span>
-                        <span className="text-[10px] text-secondary font-semibold block">{currentGoal.protein} Protein</span>
+                      <div className="rounded-2xl bg-surface p-4 border border-outline-variant/60">
+                        <span className="font-label text-[10px] uppercase tracking-wider text-on-surface-variant block">
+                          Fitness Goal
+                        </span>
+                        <span className="font-headline font-bold text-on-surface text-base block mt-1">
+                          {currentGoal.name}
+                        </span>
+                        <span className="font-label text-[11px] text-secondary block mt-0.5 tabular-nums">
+                          {currentGoal.protein} Protein
+                        </span>
                       </div>
-                      <div>
-                        <span className="text-on-surface-variant/70 block">Daily Meals</span>
-                        <span className="font-bold text-on-surface text-sm">
+                      <div className="rounded-2xl bg-surface p-4 border border-outline-variant/60">
+                        <span className="font-label text-[10px] uppercase tracking-wider text-on-surface-variant block">
+                          Daily Meals
+                        </span>
+                        <span className="font-headline font-bold text-on-surface text-base block mt-1">
                           {subscription.mealsPerDay.join(', ')}
                         </span>
-                        <span className="text-[10px] text-on-surface-variant block">{mealCount} meals / day</span>
+                        <span className="font-label text-[11px] text-on-surface-variant block mt-0.5 tabular-nums">
+                          {mealCount} meals / day
+                        </span>
                       </div>
-                      <div>
-                        <span className="text-on-surface-variant/70 block">Duration & Prep</span>
-                        <span className="font-bold text-on-surface text-sm">{currentDuration.name}</span>
-                        <span className="text-[10px] text-emerald-600 font-semibold block">{subscription.dietaryPreference}</span>
+                      <div className="rounded-2xl bg-surface p-4 border border-outline-variant/60">
+                        <span className="font-label text-[10px] uppercase tracking-wider text-on-surface-variant block">
+                          Duration &amp; Prep
+                        </span>
+                        <span className="font-headline font-bold text-on-surface text-base block mt-1">
+                          {currentDuration.name}
+                        </span>
+                        <span className="font-label text-[11px] text-secondary font-semibold block mt-0.5">
+                          {subscription.dietaryPreference}
+                        </span>
                       </div>
                     </div>
                   </div>
 
-                  <div className="pt-4 flex justify-between items-center">
+                  <div className="pt-4 flex flex-col-reverse sm:flex-row justify-between items-center gap-3">
                     <button
+                      type="button"
                       onClick={() => setActiveStep(3)}
-                      className="text-xs font-bold uppercase tracking-wider text-on-surface-variant hover:text-on-surface"
+                      className="font-label text-xs uppercase tracking-wider text-on-surface-variant hover:text-on-surface py-2 cursor-pointer"
                     >
-                      ← Back
+                      ← Back to Duration
                     </button>
                     <button
+                      type="button"
                       onClick={onSubscribe}
-                      className="bg-primary-container text-on-primary-container px-8 py-4 rounded-full font-headline font-bold text-base hover:scale-105 active:scale-95 transition-all shadow-md flex items-center gap-2"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-primary px-8 py-4 text-on-primary font-body text-sm font-bold hover:bg-obsidian hover:text-on-obsidian transition-colors active:scale-95 cursor-pointer"
                     >
                       <span>Proceed to Delivery Details</span>
-                      <span className="material-symbols-outlined text-base">arrow_forward</span>
+                      <span className="material-symbols-outlined text-base" aria-hidden="true">
+                        arrow_forward
+                      </span>
                     </button>
                   </div>
                 </motion.section>
@@ -437,78 +588,96 @@ export default function BuilderScreen({
             </AnimatePresence>
           </div>
 
-          {/* Sticky Summary Sidebar (Desktop) */}
-          <aside className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
-            <div className="bg-[#0f172a] text-white rounded-3xl p-6 md:p-8 shadow-xl border border-white/10 space-y-6">
-              <div className="border-b border-white/10 pb-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">
+          {/* Sticky Obsidian Summary Sidebar (Desktop) */}
+          <aside className="lg:col-span-4 lg:sticky lg:top-24">
+            <div className="rounded-3xl bg-obsidian text-on-obsidian border border-obsidian-border p-6 md:p-8 space-y-6">
+              <div className="border-b border-obsidian-border pb-5">
+                <span className="font-label text-xs uppercase tracking-wider text-primary block mb-1.5">
                   Live Plan Summary
                 </span>
-                <h3 className="text-xl font-headline font-bold text-white">{currentGoal.name} Plan</h3>
-                <p className="text-xs text-slate-400">{currentDuration.name}</p>
+                <h2 className="font-headline text-2xl font-bold text-on-obsidian">
+                  {currentGoal.name} Plan
+                </h2>
+                <p className="font-label text-xs text-on-obsidian-muted mt-1">{currentDuration.name}</p>
               </div>
 
               <div className="space-y-3 text-xs">
-                <div className="flex justify-between items-center text-slate-300">
-                  <span>Selected Meals:</span>
-                  <span className="font-bold text-white">{subscription.mealsPerDay.join(' + ')}</span>
+                <div className="flex justify-between items-center gap-3">
+                  <span className="text-on-obsidian-muted">Selected Meals</span>
+                  <span className="font-bold text-on-obsidian text-right">
+                    {subscription.mealsPerDay.join(' + ')}
+                  </span>
                 </div>
-                <div className="flex justify-between items-center text-slate-300">
-                  <span>Delivery Schedule:</span>
-                  <span className="font-bold text-white">{days} delivery days</span>
+                <div className="flex justify-between items-center gap-3">
+                  <span className="text-on-obsidian-muted">Delivery Schedule</span>
+                  <span className="font-bold text-on-obsidian tabular-nums">{days} delivery days</span>
                 </div>
-                <div className="flex justify-between items-center text-slate-300">
-                  <span>Preference:</span>
-                  <span className="font-bold text-white">{subscription.dietaryPreference}</span>
+                <div className="flex justify-between items-center gap-3">
+                  <span className="text-on-obsidian-muted">Total Meals</span>
+                  <span className="font-bold text-on-obsidian tabular-nums">
+                    {mealCount * days} meals
+                  </span>
                 </div>
-                <div className="flex justify-between items-center text-slate-300">
-                  <span>Doorstep Delivery:</span>
-                  <span className="font-bold text-emerald-400">Included (Free)</span>
+                <div className="flex justify-between items-center gap-3">
+                  <span className="text-on-obsidian-muted">Preference</span>
+                  <span className="font-bold text-on-obsidian">{subscription.dietaryPreference}</span>
+                </div>
+                <div className="flex justify-between items-center gap-3">
+                  <span className="text-on-obsidian-muted">Doorstep Delivery</span>
+                  <span className="font-label text-[11px] font-semibold uppercase text-primary">
+                    Included Free
+                  </span>
                 </div>
               </div>
 
-              <div className="border-t border-white/10 pt-4">
-                <div className="flex justify-between items-baseline mb-1">
-                  <span className="text-xs uppercase font-bold text-slate-400">Total Investment</span>
-                  <span className="text-3xl font-headline font-black text-primary-fixed">
+              <div className="border-t border-obsidian-border pt-5">
+                <div className="flex justify-between items-baseline mb-1.5">
+                  <span className="font-label text-xs uppercase tracking-wider text-on-obsidian-muted">
+                    Total Investment
+                  </span>
+                  <span className="font-display text-4xl font-extrabold text-primary tabular-nums">
                     ₹{subscription.totalInvestment}
                   </span>
                 </div>
-                <p className="text-xs text-slate-400">
-                  That's approximately ₹{perDayCost}/day (₹{Math.round(perMealRate)}/meal)
+                <p className="font-label text-[11px] text-on-obsidian-muted tabular-nums">
+                  ≈ ₹{perDayCost}/day · ₹{Math.round(perMealRate)}/meal
                 </p>
               </div>
 
               <button
+                type="button"
                 onClick={onSubscribe}
-                className="w-full bg-primary-container text-on-primary-container py-4 rounded-full font-headline font-bold text-base hover:scale-[1.02] active:scale-95 transition-all shadow-md flex items-center justify-center gap-2"
+                className="w-full rounded-full bg-primary text-on-primary py-4 px-6 font-body text-sm font-bold hover:bg-surface hover:text-on-surface transition-colors active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Continue to Checkout</span>
-                <span className="material-symbols-outlined text-base">arrow_forward</span>
+                <span className="material-symbols-outlined text-base" aria-hidden="true">
+                  arrow_forward
+                </span>
               </button>
 
-              <div className="text-[11px] text-center text-slate-400 font-medium">
-                🔒 No credit card required upfront · Verified upon confirmation
-              </div>
+              <p className="font-label text-[11px] text-center text-on-obsidian-muted leading-5">
+                No upfront card required · Verified via WhatsApp
+              </p>
             </div>
           </aside>
         </div>
       </main>
 
-      {/* Sticky Mobile Price Bar (<12% Viewport Height) */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0f172a] border-t border-white/10 px-4 py-2.5 flex items-center justify-between gap-3 shadow-xl">
+      {/* Compact Sticky Mobile Price Bar */}
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-obsidian border-t border-obsidian-border px-4 py-3 flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <span className="text-[10px] text-slate-400 uppercase tracking-wider font-bold block truncate">
+          <span className="font-label text-[10px] text-on-obsidian-muted uppercase tracking-wider block truncate">
             {currentGoal.name} · {currentDuration.name}
           </span>
-          <span className="text-base font-black font-headline text-primary-fixed truncate">
+          <span className="font-display text-lg font-extrabold text-primary tabular-nums block leading-tight">
             ₹{subscription.totalInvestment}
           </span>
         </div>
 
         <button
+          type="button"
           onClick={onSubscribe}
-          className="bg-primary-container text-on-primary-container py-2.5 px-5 rounded-full font-headline font-bold text-xs hover:scale-105 active:scale-95 transition-all shadow-md whitespace-nowrap"
+          className="rounded-full bg-primary text-on-primary py-2.5 px-5 font-body text-xs font-bold hover:bg-surface hover:text-on-surface transition-colors active:scale-95 whitespace-nowrap shrink-0 cursor-pointer"
         >
           Continue →
         </button>

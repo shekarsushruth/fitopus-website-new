@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { motion } from 'motion/react';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { db } from '../lib/firebase';
 import { UserProfile, Subscription, PrimaryGoal, PlanDuration } from '../types';
@@ -12,7 +11,12 @@ interface AuthScreenProps {
   onViewMenu: () => void;
 }
 
-export default function AuthScreen({ subscription, onProfileSubmit, onBack, onViewMenu }: AuthScreenProps) {
+export default function AuthScreen({
+  subscription,
+  onProfileSubmit,
+  onBack,
+  onViewMenu,
+}: AuthScreenProps) {
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
@@ -20,12 +24,14 @@ export default function AuthScreen({ subscription, onProfileSubmit, onBack, onVi
   const [pincode, setPincode] = useState('560');
   const [deliverySlot, setDeliverySlot] = useState<'morning' | 'lunch'>('morning');
   const [notes, setNotes] = useState('');
-  
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState('');
 
-  const currentGoal: PrimaryGoal = PRIMARY_GOALS.find(g => g.id === subscription.primaryGoalId) || PRIMARY_GOALS[0];
-  const currentDuration: PlanDuration = PLAN_DURATIONS.find(d => d.id === subscription.durationId) || PLAN_DURATIONS[1];
+  const currentGoal: PrimaryGoal =
+    PRIMARY_GOALS.find((g) => g.id === subscription.primaryGoalId) || PRIMARY_GOALS[0];
+  const currentDuration: PlanDuration =
+    PLAN_DURATIONS.find((d) => d.id === subscription.durationId) || PLAN_DURATIONS[1];
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -75,7 +81,7 @@ export default function AuthScreen({ subscription, onProfileSubmit, onBack, onVi
 
       onProfileSubmit(userProfile);
     } catch (error) {
-      console.error("Submission failed, continuing with client state", error);
+      console.error('Submission failed, continuing with client state', error);
       // Fallback: Proceed so customer flow is never blocked by network/rules
       onProfileSubmit({
         fullName: fullName.trim(),
@@ -92,120 +98,148 @@ export default function AuthScreen({ subscription, onProfileSubmit, onBack, onVi
   };
 
   return (
-    <div className="bg-surface text-on-surface font-body min-h-screen flex flex-col">
-      {/* Top Header */}
-      <header className="w-full top-0 sticky z-50 glass-header border-b border-outline-variant/10 bg-surface/90 backdrop-blur-md">
-        <div className="flex justify-between items-center px-6 md:px-12 py-4 max-w-7xl mx-auto">
-          <div className="flex items-center gap-3">
+    <div className="bg-surface text-on-surface font-body min-h-screen flex flex-col antialiased selection:bg-primary selection:text-on-primary">
+      {/* Dark Architectural Top Header */}
+      <header className="sticky top-0 z-50 border-b border-obsidian-border bg-obsidian/95 text-on-obsidian backdrop-blur-sm">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8 py-4 gap-4">
+          <div className="flex items-center gap-3 shrink-0">
             <button
+              type="button"
               onClick={onBack}
-              className="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center hover:bg-surface-container-highest transition-colors"
+              className="h-9 w-9 rounded-full border border-obsidian-border bg-obsidian-elevated flex items-center justify-center text-on-obsidian hover:border-primary hover:text-primary transition-colors cursor-pointer"
               title="Back to Plan Customizer"
+              aria-label="Back to Plan Customizer"
             >
-              <span className="material-symbols-outlined text-lg">arrow_back</span>
+              <span className="material-symbols-outlined text-lg" aria-hidden="true">
+                arrow_back
+              </span>
             </button>
-            <span className="text-2xl font-black text-on-surface italic font-headline tracking-tighter">
-              FitOpus
-            </span>
+            <button
+              type="button"
+              onClick={onBack}
+              className="font-display text-2xl font-bold tracking-tight text-on-obsidian flex items-center gap-2 cursor-pointer whitespace-nowrap"
+            >
+              <span className="inline-block h-3 w-3 rounded-full bg-primary" />
+              <span>Fitopus</span>
+            </button>
           </div>
 
-          <div className="flex items-center gap-4 text-xs font-semibold text-on-surface-variant">
-            <button onClick={onViewMenu} className="hover:text-on-surface transition-colors">
+          <div className="flex items-center gap-3 sm:gap-5 shrink-0">
+            <button
+              type="button"
+              onClick={onViewMenu}
+              className="hidden sm:inline-block font-label text-xs uppercase tracking-wider text-on-obsidian-muted hover:text-primary transition-colors cursor-pointer"
+            >
               Menu Preview
             </button>
-            <span className="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full font-bold">
-              Step 4 of 4: Checkout
+            <span className="inline-flex items-center rounded-full bg-primary px-3.5 py-1 font-label text-[11px] font-semibold uppercase tracking-wider text-on-primary whitespace-nowrap">
+              Final Step · Checkout
             </span>
           </div>
         </div>
       </header>
 
       {/* Main Form Content */}
-      <main className="flex-grow py-12 px-6 max-w-5xl mx-auto w-full">
-        <div className="grid lg:grid-cols-12 gap-10 items-start">
-          {/* Order Summary Column */}
-          <div className="lg:col-span-5 order-2 lg:order-1 bg-[#0f172a] text-white p-6 md:p-8 rounded-3xl border border-white/10 space-y-6">
+      <main className="flex-1 py-10 md:py-14 px-5 sm:px-8 mx-auto max-w-6xl w-full">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Obsidian Order Summary Column */}
+          <aside className="lg:col-span-5 order-2 lg:order-1 rounded-3xl bg-obsidian text-on-obsidian p-6 md:p-8 border border-obsidian-border space-y-6">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">
+              <span className="font-label text-xs uppercase tracking-wider text-primary block mb-1.5">
                 Order Review
               </span>
-              <h2 className="text-2xl font-headline font-bold text-white">
+              <h2 className="font-headline text-2xl sm:text-3xl font-bold text-on-obsidian">
                 {currentGoal.name} Plan
               </h2>
-              <p className="text-xs text-slate-300 mt-1">
+              <p className="font-label text-xs text-on-obsidian-muted mt-1.5">
                 {currentDuration.name} ({currentDuration.days} days) · {subscription.dietaryPreference}
               </p>
             </div>
 
-            <div className="space-y-3 text-xs border-y border-white/10 py-4">
-              <div className="flex justify-between items-center text-slate-300">
-                <span>Daily Meals:</span>
-                <span className="font-bold text-white">{subscription.mealsPerDay.join(' + ')}</span>
+            <div className="space-y-3 text-xs border-y border-obsidian-border py-5">
+              <div className="flex justify-between items-center gap-3">
+                <span className="text-on-obsidian-muted">Daily Meals</span>
+                <span className="font-bold text-on-obsidian text-right">
+                  {subscription.mealsPerDay.join(' + ')}
+                </span>
               </div>
-              <div className="flex justify-between items-center text-slate-300">
-                <span>Total Meals:</span>
-                <span className="font-bold text-white">
+              <div className="flex justify-between items-center gap-3">
+                <span className="text-on-obsidian-muted">Total Meals</span>
+                <span className="font-bold text-on-obsidian tabular-nums">
                   {subscription.mealsPerDay.length * currentDuration.days} meals
                 </span>
               </div>
-              <div className="flex justify-between items-center text-slate-300">
-                <span>Rate:</span>
-                <span className="font-bold text-white">₹{Math.round(getPerMealRate(subscription.primaryGoalId, subscription.durationId))} / meal</span>
+              <div className="flex justify-between items-center gap-3">
+                <span className="text-on-obsidian-muted">Rate</span>
+                <span className="font-bold text-on-obsidian tabular-nums">
+                  ₹{Math.round(getPerMealRate(subscription.primaryGoalId, subscription.durationId))} / meal
+                </span>
               </div>
-              <div className="flex justify-between items-center text-slate-300">
-                <span>Doorstep Delivery:</span>
-                <span className="font-bold text-emerald-400">Included Free</span>
+              <div className="flex justify-between items-center gap-3">
+                <span className="text-on-obsidian-muted">Doorstep Delivery</span>
+                <span className="font-label text-[11px] font-semibold uppercase text-primary">
+                  Included Free
+                </span>
               </div>
             </div>
 
             <div>
-              <div className="flex justify-between items-baseline mb-1">
-                <span className="text-xs uppercase font-bold text-slate-400">Total Amount</span>
-                <span className="text-3xl font-headline font-black text-primary-fixed">
+              <div className="flex justify-between items-baseline mb-1.5">
+                <span className="font-label text-xs uppercase tracking-wider text-on-obsidian-muted">
+                  Total Amount
+                </span>
+                <span className="font-display text-4xl font-extrabold text-primary tabular-nums">
                   ₹{subscription.totalInvestment}
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400">
-                Inclusive of taxes, daily morning preparation, and thermal packaging.
+              <p className="font-body text-xs text-on-obsidian-muted leading-5">
+                Inclusive of taxes, daily morning preparation, and thermal-sealed packaging.
               </p>
             </div>
 
-            <div className="bg-white/5 rounded-xl p-4 text-xs text-slate-300 space-y-2 border border-white/5">
-              <p className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-sm text-emerald-400">check</span>
+            <div className="rounded-2xl bg-obsidian-elevated border border-obsidian-border p-4 text-xs text-on-obsidian-muted space-y-2.5">
+              <p className="flex items-start gap-2.5">
+                <span className="material-symbols-outlined text-sm text-primary mt-0.5 shrink-0" aria-hidden="true">
+                  check_circle
+                </span>
                 <span>Pay via UPI or card upon kitchen confirmation.</span>
               </p>
-              <p className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-sm text-emerald-400">check</span>
-                <span>WhatsApp support for daily schedule adjustments.</span>
+              <p className="flex items-start gap-2.5">
+                <span className="material-symbols-outlined text-sm text-primary mt-0.5 shrink-0" aria-hidden="true">
+                  check_circle
+                </span>
+                <span>WhatsApp support for daily schedule pauses or adjustments.</span>
               </p>
             </div>
-          </div>
+          </aside>
 
-          {/* Form Details Column */}
-          <div className="lg:col-span-7 order-1 lg:order-2 bg-surface rounded-3xl p-6 md:p-10 border border-outline-variant/30 shadow-sm space-y-6">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-secondary block mb-1">
-                Final Step
+          {/* Delivery Details Form Column */}
+          <section className="lg:col-span-7 order-1 lg:order-2 rounded-3xl bg-surface-container-lowest p-6 sm:p-8 md:p-10 border border-outline-variant space-y-6">
+            <div className="border-b border-outline-variant pb-5">
+              <span className="font-label text-xs font-medium uppercase tracking-wider text-secondary block mb-1.5">
+                Delivery Dispatch · Bengaluru
               </span>
-              <h1 className="text-2xl sm:text-3xl font-headline font-black text-on-surface">
+              <h1 className="font-headline text-3xl sm:text-4xl font-extrabold tracking-tight text-on-surface">
                 Delivery Details
               </h1>
-              <p className="text-xs sm:text-sm text-on-surface-variant mt-1 font-medium">
+              <p className="font-body text-sm text-on-surface-variant mt-1.5">
                 Where and when should we deliver your daily meals in Bengaluru?
               </p>
             </div>
 
             {formError && (
-              <div className="p-3.5 rounded-xl bg-red-50 text-red-700 text-xs font-semibold border border-red-200">
-                {formError}
+              <div className="p-4 rounded-2xl bg-red-50 text-red-800 text-xs font-semibold border border-red-200 flex items-center gap-2">
+                <span className="material-symbols-outlined text-base shrink-0" aria-hidden="true">
+                  error
+                </span>
+                <span>{formError}</span>
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-4 text-xs">
+            <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="font-bold uppercase tracking-wider text-on-surface-variant block">
+                  <label className="font-label text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant block">
                     Full Name *
                   </label>
                   <input
@@ -214,12 +248,12 @@ export default function AuthScreen({ subscription, onProfileSubmit, onBack, onVi
                     placeholder="Aditya Verma"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl border border-outline-variant bg-surface font-medium text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40"
+                    className="w-full px-4 py-3 rounded-xl border border-outline-variant bg-surface font-body text-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-obsidian focus:ring-2 focus:ring-primary transition-all"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="font-bold uppercase tracking-wider text-on-surface-variant block">
+                  <label className="font-label text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant block">
                     Phone / WhatsApp *
                   </label>
                   <input
@@ -228,13 +262,13 @@ export default function AuthScreen({ subscription, onProfileSubmit, onBack, onVi
                     placeholder="9876543210"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl border border-outline-variant bg-surface font-medium text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40"
+                    className="w-full px-4 py-3 rounded-xl border border-outline-variant bg-surface font-body text-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-obsidian focus:ring-2 focus:ring-primary transition-all tabular-nums"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label className="font-bold uppercase tracking-wider text-on-surface-variant block">
+                <label className="font-label text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant block">
                   Email Address (For weekly invoice)
                 </label>
                 <input
@@ -242,12 +276,12 @@ export default function AuthScreen({ subscription, onProfileSubmit, onBack, onVi
                   placeholder="aditya@example.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border border-outline-variant bg-surface font-medium text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40"
+                  className="w-full px-4 py-3 rounded-xl border border-outline-variant bg-surface font-body text-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-obsidian focus:ring-2 focus:ring-primary transition-all"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="font-bold uppercase tracking-wider text-on-surface-variant block">
+                <label className="font-label text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant block">
                   Bengaluru Delivery Address *
                 </label>
                 <textarea
@@ -256,13 +290,13 @@ export default function AuthScreen({ subscription, onProfileSubmit, onBack, onVi
                   placeholder="Flat No, Wing, Apartment/Tech Park Name, Street / Sector"
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border border-outline-variant bg-surface font-medium text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40 resize-none"
+                  className="w-full px-4 py-3 rounded-xl border border-outline-variant bg-surface font-body text-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-obsidian focus:ring-2 focus:ring-primary transition-all resize-none"
                 />
               </div>
 
               <div className="grid sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="font-bold uppercase tracking-wider text-on-surface-variant block">
+                  <label className="font-label text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant block">
                     Postal Code (Bengaluru 560xxx) *
                   </label>
                   <input
@@ -272,18 +306,18 @@ export default function AuthScreen({ subscription, onProfileSubmit, onBack, onVi
                     placeholder="560102"
                     value={pincode}
                     onChange={(e) => setPincode(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl border border-outline-variant bg-surface font-medium text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40"
+                    className="w-full px-4 py-3 rounded-xl border border-outline-variant bg-surface font-body text-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-obsidian focus:ring-2 focus:ring-primary transition-all tabular-nums"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="font-bold uppercase tracking-wider text-on-surface-variant block">
+                  <label className="font-label text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant block">
                     Preferred Delivery Slot
                   </label>
                   <select
                     value={deliverySlot}
-                    onChange={(e) => setDeliverySlot(e.target.value as any)}
-                    className="w-full px-4 py-3 rounded-xl border border-outline-variant bg-surface font-medium text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40"
+                    onChange={(e) => setDeliverySlot(e.target.value as 'morning' | 'lunch')}
+                    className="w-full px-4 py-3 rounded-xl border border-outline-variant bg-surface font-body text-sm text-on-surface focus:outline-none focus:border-obsidian focus:ring-2 focus:ring-primary transition-all"
                   >
                     <option value="morning">Morning (7:00 AM – 8:30 AM)</option>
                     <option value="lunch">Lunch (12:00 PM – 1:30 PM)</option>
@@ -292,7 +326,7 @@ export default function AuthScreen({ subscription, onProfileSubmit, onBack, onVi
               </div>
 
               <div className="space-y-1.5">
-                <label className="font-bold uppercase tracking-wider text-on-surface-variant block">
+                <label className="font-label text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant block">
                   Dietary Quirks or Delivery Instructions (Optional)
                 </label>
                 <input
@@ -300,7 +334,7 @@ export default function AuthScreen({ subscription, onProfileSubmit, onBack, onVi
                   placeholder="e.g. Leave with building security / Low salt preferred"
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border border-outline-variant bg-surface font-medium text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40"
+                  className="w-full px-4 py-3 rounded-xl border border-outline-variant bg-surface font-body text-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-obsidian focus:ring-2 focus:ring-primary transition-all"
                 />
               </div>
 
@@ -308,23 +342,25 @@ export default function AuthScreen({ subscription, onProfileSubmit, onBack, onVi
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-primary-container text-on-primary-container py-4 rounded-full font-headline font-bold text-base hover:scale-[1.02] active:scale-95 transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50"
+                  className="w-full rounded-full bg-primary text-on-primary py-4 px-8 font-body text-sm sm:text-base font-bold hover:bg-obsidian hover:text-on-obsidian transition-colors active:scale-95 flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
                 >
                   {isSubmitting ? (
                     <span>Confirming Subscription...</span>
                   ) : (
                     <>
-                      <span>Start My FitOpus Plan (₹{subscription.totalInvestment})</span>
-                      <span className="material-symbols-outlined text-base">arrow_forward</span>
+                      <span>Start My Fitopus Plan (₹{subscription.totalInvestment})</span>
+                      <span className="material-symbols-outlined text-base" aria-hidden="true">
+                        arrow_forward
+                      </span>
                     </>
                   )}
                 </button>
-                <p className="text-[11px] text-center text-on-surface-variant/70 mt-3 font-medium">
-                  We will contact you via WhatsApp with delivery confirmation & meal dispatch tracking.
+                <p className="font-label text-[11px] text-center text-on-surface-variant mt-3">
+                  We will contact you via WhatsApp with delivery confirmation &amp; meal dispatch tracking.
                 </p>
               </div>
             </form>
-          </div>
+          </section>
         </div>
       </main>
     </div>

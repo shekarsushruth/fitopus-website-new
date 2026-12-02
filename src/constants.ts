@@ -33,7 +33,7 @@ export const PRIMARY_GOALS: PrimaryGoal[] = [
     tagline: 'Calorie deficit with high satiety',
     kcal: 1350, 
     protein: '55g–70g',
-    imageUrl: '/weight-loss.jpg',
+    imageUrl: '/assets/aistudio/fitopus_weight_loss_plan_png_7fddb357.png',
     description: 'Lean proteins, high dietary fiber, and smart carbs that keep you full without calorie spikes.',
     sampleDish: 'Protein Cheela & Ranch Salad'
   },
@@ -43,7 +43,7 @@ export const PRIMARY_GOALS: PrimaryGoal[] = [
     tagline: 'High protein for strength & recovery',
     kcal: 2400, 
     protein: '95g–120g',
-    imageUrl: '/muscle-gain.jpg',
+    imageUrl: '/assets/aistudio/fitopus_muscle_gain_plan_png_f25f23ef.png',
     description: 'Calorie-dense, clean fuel packed with lean poultry, paneer, whole grains, and recovery micronutrients.',
     sampleDish: 'Mexican Rice Bowl & Loaded Veggie Rice'
   },
@@ -53,7 +53,7 @@ export const PRIMARY_GOALS: PrimaryGoal[] = [
     tagline: 'Steady energy throughout workdays',
     kcal: 1800, 
     protein: '70g–85g',
-    imageUrl: '/assets/menu/08-spinach-corn-rice.jpg',
+    imageUrl: '/assets/aistudio/fitopus_balanced_diet_plan_png_4ece2505.png',
     description: 'Harmonious split of complex carbs, healthy fats, and quality protein designed to prevent afternoon brain fog.',
     sampleDish: 'Spinach Corn Rice & Peri Peri Wrap'
   },

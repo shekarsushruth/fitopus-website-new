@@ -1,7 +1,9 @@
+import { useState } from 'react';
 import { motion } from 'motion/react';
 import { MealType, Subscription } from '../types';
 import { LANDING_PREVIEW_DISHES, getDietLabel } from '../data/menu';
-import RootsLogo from './roots/RootsLogo';
+import { TESTIMONIALS, getPerMealRate } from '../constants';
+import { WHATSAPP_PHONE } from '../data/microgreens';
 
 interface LandingScreenProps {
   subscription?: Subscription;
@@ -12,265 +14,485 @@ interface LandingScreenProps {
   onNavigateToRoots?: () => void;
 }
 
-export default function LandingScreen({ onGetStarted, onViewMenu, onNavigateToRoots }: LandingScreenProps) {
+type PreviewMealFilter = 'All' | MealType;
+
+const DISH_DESCRIPTIONS: Record<string, string> = {
+  'moong-keema-dosa': 'Crisp lentil crepe with spiced protein keema and roasted tomato chutney',
+  'mexican-rice-bowl': 'Grilled chicken & creamy mushrooms over cilantro-lime rice',
+  'spinach-corn-rice': 'Served with pepper-tossed veggies and seared paneer or egg thecha',
+  'tacos': 'Spiced chicken or paneer with avocado crema and pickled cabbage',
+};
+
+function getInitials(name: string): string {
+  return name
+    .replace(/^Dr\.\s+/i, '')
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((n) => n[0]?.toUpperCase() || '')
+    .join('');
+}
+
+export default function LandingScreen({
+  onGetStarted,
+  onViewMenu,
+  onNavigateToRoots,
+}: LandingScreenProps) {
+  const [menuFilter, setMenuFilter] = useState<PreviewMealFilter>('All');
+
+  const filteredPreviewDishes =
+    menuFilter === 'All'
+      ? LANDING_PREVIEW_DISHES
+      : LANDING_PREVIEW_DISHES.filter((d) => d.category === menuFilter);
+
+  const whatsappUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(
+    'Hello Fitopus! I would like to know more about starting a daily meal subscription.'
+  )}`;
+
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   return (
-    <div className="bg-surface text-on-surface font-body overflow-x-hidden">
-      {/* TopNavBar */}
-      <nav className="w-full top-0 sticky z-50 glass-header border-b border-outline-variant/10">
-        <div className="flex justify-between items-center px-8 py-6 max-w-[1440px] mx-auto">
-          <div className="text-3xl font-black text-on-surface italic font-headline tracking-tight">
-            Fitopus
-          </div>
-          <div className="hidden md:flex items-center gap-8">
-            <a className="text-primary border-b-4 border-primary-container pb-1 font-headline font-bold tracking-tight hover:scale-105 transition-transform duration-200" href="#">Home</a>
-            <button 
+    <div className="min-h-screen flex flex-col bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary overflow-x-hidden">
+      {/* Dark Architectural Navigation */}
+      <header className="sticky top-0 z-50 border-b border-obsidian-border bg-obsidian/95 text-on-obsidian backdrop-blur-sm">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8 py-4 gap-4">
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="font-display text-2xl font-bold tracking-tight text-on-obsidian flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
+          >
+            <span className="inline-block h-3 w-3 rounded-full bg-primary" />
+            <span>Fitopus</span>
+          </button>
+
+          <nav className="hidden md:flex items-center gap-8" aria-label="Primary">
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="font-body text-sm font-bold text-primary border-b-2 border-primary pb-1 whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              Home
+            </button>
+            <button
+              type="button"
               onClick={onViewMenu}
-              className="text-on-surface opacity-80 font-headline font-bold tracking-tight hover:scale-105 hover:text-secondary transition-transform duration-200"
+              className="font-body text-sm font-bold text-on-obsidian-muted hover:text-on-obsidian transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               Menu
             </button>
             {onNavigateToRoots && (
-              <button 
+              <button
+                type="button"
                 onClick={onNavigateToRoots}
-                className="text-[#1F2E20] font-headline font-bold tracking-tight hover:scale-105 transition-transform duration-200 flex items-center gap-1.5 bg-[#EAE3D2] px-3.5 py-1.5 rounded-full text-xs border border-[#D5CBB4]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-obsidian-border bg-obsidian-elevated px-4 py-1.5 font-body text-xs font-semibold text-primary hover:bg-obsidian-border transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <span className="w-2 h-2 rounded-full bg-[#396245]" />
-                Roots Microgreens
+                <span className="inline-block h-2 w-2 rounded-full bg-primary" />
+                <span>Roots Microgreens</span>
               </button>
             )}
-            <a className="text-on-surface opacity-80 font-headline font-bold tracking-tight hover:scale-105 hover:text-secondary transition-transform duration-200" href="#">Community</a>
-            <a className="text-on-surface opacity-80 font-headline font-bold tracking-tight hover:scale-105 hover:text-secondary transition-transform duration-200" href="#">About</a>
-          </div>
-          <div className="flex items-center gap-4">
-            <button 
-              onClick={() => onGetStarted()}
-              className="bg-primary-container text-on-primary-container font-headline font-bold px-8 py-3 rounded-full hover:scale-105 active:scale-95 transition-all shadow-sm"
+            <button
+              type="button"
+              onClick={() => scrollToSection('community')}
+              className="font-body text-sm font-bold text-on-obsidian-muted hover:text-on-obsidian transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              Get started
+              Community
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection('ritual')}
+              className="font-body text-sm font-bold text-on-obsidian-muted hover:text-on-obsidian transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              About
+            </button>
+          </nav>
+
+          <div className="flex items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={onViewMenu}
+              className="md:hidden font-body text-xs font-bold text-on-obsidian-muted hover:text-primary transition-colors px-2 py-1.5 whitespace-nowrap cursor-pointer"
+            >
+              Menu
+            </button>
+            <button
+              type="button"
+              onClick={() => onGetStarted()}
+              className="inline-flex items-center justify-center rounded-full bg-primary px-5 sm:px-6 py-2 text-on-primary transition-colors hover:bg-surface hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95 whitespace-nowrap cursor-pointer"
+            >
+              <span className="font-body text-sm font-bold">Get started</span>
             </button>
           </div>
         </div>
-      </nav>
+      </header>
 
-      <main>
-        {/* Hero Section */}
-        <section className="relative overflow-hidden bg-primary-container pt-16 pb-12 md:pb-24 px-6">
-          <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center relative z-10">
+      <main className="flex-1">
+        {/* Bold Obsidian Hero */}
+        <section className="bg-obsidian text-on-obsidian border-b border-obsidian-border py-14 md:py-20">
+          <div className="mx-auto grid max-w-7xl grid-cols-1 md:items-stretch gap-10 md:gap-10 px-5 sm:px-8 md:grid-cols-12">
             <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              className="flex flex-col items-start justify-between gap-6 md:col-span-7"
             >
-              <div className="flex flex-wrap items-center gap-2.5 mb-6">
-                <span className="inline-block px-4 py-1 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-xs tracking-widest uppercase font-bold -rotate-2">
-                  The Future of Fitness
-                </span>
-                {onNavigateToRoots && (
+              <div className="flex flex-col items-start gap-6 w-full">
+                <h1 className="font-display text-[38px] leading-[42px] tracking-[-1px] sm:text-5xl md:text-[64px] md:leading-[68px] md:tracking-[-2px] font-extrabold text-on-obsidian [text-wrap:balance]">
+                  A healthier you starts with{' '}
+                  <span className="text-primary">one good meal.</span>
+                </h1>
+
+                <div className="flex flex-col gap-3.5 max-w-prose">
+                  <p className="font-body text-base sm:text-lg leading-7 text-on-obsidian-muted">
+                    With work, responsibilities, and everything life throws your way, eating well can easily take a backseat. That is where we come in.
+                  </p>
+                  <p className="font-body text-sm sm:text-[15px] leading-6 text-on-obsidian">
+                    With daily meal subscriptions tailored to your goals, we make looking after yourself one less thing to worry about.
+                  </p>
+                </div>
+
+                {/* Centered on mobile, left-aligned on desktop */}
+                <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center md:justify-start gap-3 sm:gap-4 pt-1 w-full md:w-auto">
                   <button
-                    onClick={onNavigateToRoots}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#1F2E20] text-[#F7F4EE] hover:bg-[#2F4531] text-xs font-headline font-bold transition-all shadow-xs"
+                    type="button"
+                    onClick={() => onGetStarted()}
+                    className="w-full sm:w-auto inline-flex items-center justify-center rounded-full bg-primary px-8 py-4 text-on-primary transition-colors hover:bg-surface hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95 cursor-pointer"
                   >
-                    <span>🌱 Roots Microgreens</span>
-                    <span className="text-[10px] text-[#C28B52] uppercase font-bold">New</span>
+                    <span className="font-body text-sm font-bold">Start your subscription</span>
                   </button>
-                )}
+
+                  <button
+                    type="button"
+                    onClick={onViewMenu}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-full border border-obsidian-border bg-obsidian-elevated px-8 py-4 text-on-obsidian transition-colors hover:border-primary hover:text-primary cursor-pointer"
+                  >
+                    <span className="font-body text-sm font-bold">Explore our menu</span>
+                    <span className="material-symbols-outlined text-base" aria-hidden="true">
+                      arrow_forward
+                    </span>
+                  </button>
+                </div>
               </div>
-              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-extrabold text-on-surface leading-[1.05] tracking-tight mb-8">
-                A healthier you starts with one good meal.
-              </h1>
-              <div className="space-y-3 max-w-xl mb-10 text-base md:text-lg text-on-surface-variant font-medium leading-relaxed">
-                <p>
-                  With work, responsibilities and everything life throws your way, eating well can easily take a backseat. That's where we come in.
-                </p>
-                <p>
-                  <strong className="font-bold text-on-surface">With daily meal subscriptions tailored to your goals</strong>, we make looking after yourself one less thing to worry about.
-                </p>
+
+              <div className="grid w-full max-w-sm grid-cols-2 gap-8 border-t border-obsidian-border pt-6">
+                <div>
+                  <div className="font-display text-2xl sm:text-[26px] font-bold text-primary tabular-nums">
+                    ₹210
+                  </div>
+                  <div className="font-label text-[11px] sm:text-xs text-on-obsidian-muted uppercase tracking-wider mt-0.5">
+                    From / Meal
+                  </div>
+                </div>
+                <div>
+                  <div className="font-display text-2xl sm:text-[26px] font-bold text-on-obsidian tabular-nums">
+                    30g+
+                  </div>
+                  <div className="font-label text-[11px] sm:text-xs text-on-obsidian-muted uppercase tracking-wider mt-0.5">
+                    Protein Avg
+                  </div>
+                </div>
               </div>
-              <div className="flex flex-wrap items-center justify-center md:justify-start gap-4">
-                <button
-                  onClick={() => onGetStarted()}
-                  className="w-full sm:w-auto bg-on-surface text-surface py-4 sm:py-5 px-8 sm:px-10 rounded-full font-headline font-bold text-base sm:text-lg hover:scale-105 active:scale-95 transition-all shadow-xl text-center"
-                >
-                  Get started
-                </button>
-                <button
-                  onClick={onViewMenu}
-                  className="w-full sm:w-auto text-center text-on-surface font-headline font-bold text-base sm:text-lg underline underline-offset-4 opacity-75 hover:opacity-100 transition-opacity"
-                >
-                  Explore our menu →
-                </button>
-              </div>
-              <p className="mt-4 text-sm text-on-surface-variant/85 font-medium">
-                Fresh meals from <span className="font-black text-on-surface">₹210</span> · Made for your goals and your everyday life
-              </p>
             </motion.div>
-            <motion.div 
-              className="relative"
-              initial={{ opacity: 0, scale: 0.8 }}
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+              className="md:col-span-5 flex"
             >
-              <div className="absolute -top-10 -right-10 w-64 h-64 bg-secondary rounded-full opacity-20 blur-3xl animate-pulse"></div>
-              <div className="absolute -bottom-10 -left-10 w-48 h-48 bg-tertiary rounded-full opacity-30 blur-2xl"></div>
-              <div className="relative bg-surface rounded-xl p-4 shadow-2xl rotate-3 transform-gpu">
-                <img
-                  alt="Healthy Bowl"
-                  className="rounded-lg w-full h-[280px] md:h-[500px] object-cover"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxEm-y1dx74wN66Um8aVLNfNNrcuJ-iqRcfqazo8b_sgNHcKI3rZjnJY7TD8pOooWEahlUBvNrz-cXW0Od3X-TXDRfzTAQ7Hi28AxUQD1U-vljPOW95P1h3IFGzqLTebo9uU73zIDnN8r4eu8hR8Ak-Q1KLOPdFQhJiogXBCcNpRl-nvkWqkqEsSuaMItnfghJKSaxDMj-SOud96rJSWaoT6kTzNSCgzgf_9pLWkD-F5DmKyf0ZAE6IJe0X_-A9L9f_fVWt9IXxZYZ"
-                  referrerPolicy="no-referrer"
-                />
-              </div>
+              <figure
+                onClick={onViewMenu}
+                className="group cursor-pointer flex flex-col w-full h-full overflow-hidden rounded-3xl border border-obsidian-border bg-obsidian-elevated p-2.5"
+              >
+                <div className="relative aspect-[4/4.2] md:aspect-auto md:flex-1 w-full overflow-hidden rounded-2xl bg-obsidian">
+                  <img
+                    src="/assets/aistudio/fitopus_hero_bowl_png_33dd6c0b.png"
+                    alt="Fitopus chef cooked bowl with grilled herb chicken, quinoa, roasted corn, avocado, and microgreens"
+                    className="h-full w-full md:absolute md:inset-0 object-cover object-[50%_58%] transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
+                <figcaption className="flex items-center justify-between px-2.5 pt-4 pb-1.5 gap-3 shrink-0">
+                  <span className="font-headline text-lg sm:text-xl font-bold text-on-obsidian leading-tight">
+                    Chef Cooked Meals
+                  </span>
+                  <span className="rounded-full bg-primary px-3.5 py-1 font-label text-[11px] font-semibold text-on-primary uppercase tracking-wider whitespace-nowrap shrink-0">
+                    Fresh Daily
+                  </span>
+                </figcaption>
+              </figure>
             </motion.div>
           </div>
         </section>
 
-        {/* How It Works */}
-        <section className="py-12 px-6 bg-surface">
-          <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-8">
-              <h2 className="text-4xl md:text-6xl font-headline font-black mb-4">Simple as Pie.</h2>
-              <p className="text-on-surface-variant text-lg">But, you know, healthy pie.</p>
+        {/* How It Works: Bold Architectural Steps */}
+        <section id="ritual" className="border-b border-outline-variant bg-surface py-14 md:py-[88px]">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8">
+            <div className="mb-10 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+              <div className="flex flex-col gap-1.5">
+                <span className="font-label text-xs font-medium tracking-wider text-secondary uppercase">
+                  The Fitopus Ritual
+                </span>
+                <h2 className="font-headline text-3xl sm:text-4xl md:text-[50px] md:leading-[54px] md:tracking-[-1.4px] font-extrabold text-on-surface">
+                  Simple, deliberate{' '}
+                  <span className="underline decoration-primary decoration-4 underline-offset-4">
+                    nourishment.
+                  </span>
+                </h2>
+              </div>
+              <p className="font-body text-[15px] leading-6 text-on-surface-variant max-w-md">
+                Three quiet steps from our kitchen to your morning table, engineered for consistency.
+              </p>
             </div>
-            <div className="relative grid md:grid-cols-3 gap-6">
-              {/* connecting line on desktop */}
-              <div className="hidden md:block absolute top-16 left-[16.66%] right-[16.66%] h-0.5 bg-outline-variant/40 z-0" />
+
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3 items-stretch">
               {[
-                { icon: 'restaurant', title: 'Pick Your Plan', desc: 'Choose from Weight Loss, Muscle Gain, or Balanced vibes. Whatever fuels your fire.', color: 'bg-secondary-container', iconColor: 'text-secondary' },
-                { icon: 'timer', title: 'We Cook & Pack', desc: 'Our chefs whip up fresh, locally sourced ingredients daily. No preservatives, just joy.', color: 'bg-primary-container', iconColor: 'text-primary' },
-                { icon: 'local_shipping', title: 'Daily Delivery', desc: 'Fresh meals arrive at your door every morning. Ready to eat when you are.', color: 'bg-tertiary-container', iconColor: 'text-tertiary' }
+                {
+                  num: '01',
+                  icon: 'restaurant_menu',
+                  circleClass: 'bg-primary text-on-primary',
+                  title: 'Pick Your Plan',
+                  desc: 'Choose Weight Loss, Muscle Gain, or Balanced Diet—each calibrated to your daily targets.',
+                },
+                {
+                  num: '02',
+                  icon: 'skillet',
+                  circleClass: 'bg-secondary text-on-secondary',
+                  title: 'We Cook & Pack',
+                  desc: 'Our chefs prepare locally sourced ingredients fresh each morning. Zero preservatives, honest flavour.',
+                },
+                {
+                  num: '03',
+                  icon: 'local_shipping',
+                  circleClass: 'bg-obsidian text-on-obsidian',
+                  title: 'Daily Delivery',
+                  desc: 'Fresh meals arrive at your doorstep every morning, ready to enjoy whenever your schedule allows.',
+                },
               ].map((step, i) => (
                 <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 20 }}
+                  key={step.num}
+                  initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: i * 0.2 }}
-                  className="relative z-10 p-8 rounded-xl bg-surface-container-low flex flex-col items-center text-center hover:translate-y-[-6px] transition-transform shadow-sm"
+                  transition={{ delay: i * 0.08, duration: 0.4 }}
+                  className="flex flex-col justify-between gap-6 rounded-3xl border border-outline-variant bg-surface-container-lowest p-7 sm:p-8"
                 >
-                  <span className="text-xs font-headline font-black tracking-widest text-on-surface-variant/50 mb-3">0{i + 1}</span>
-                  <div className={`w-16 h-16 ${step.color} rounded-full flex items-center justify-center mb-6`}>
-                    <span className={`material-symbols-outlined ${step.iconColor} text-3xl`}>{step.icon}</span>
+                  <div className="flex items-center justify-between">
+                    <span className="font-display text-5xl font-extrabold tracking-tight text-outline tabular-nums">
+                      {step.num}
+                    </span>
+                    <span className={`inline-flex h-12 w-12 items-center justify-center rounded-full ${step.circleClass}`}>
+                      <span className="material-symbols-outlined text-2xl" aria-hidden="true">
+                        {step.icon}
+                      </span>
+                    </span>
                   </div>
-                  <h3 className="text-xl font-headline font-bold mb-3">{step.title}</h3>
-                  <p className="text-on-surface-variant leading-relaxed text-sm">{step.desc}</p>
+                  <div>
+                    <h3 className="font-headline text-2xl font-bold tracking-tight text-on-surface mb-2">
+                      {step.title}
+                    </h3>
+                    <p className="font-body text-[15px] leading-6 text-on-surface-variant">
+                      {step.desc}
+                    </p>
+                  </div>
                 </motion.div>
               ))}
             </div>
           </div>
         </section>
 
-
-        {/* Categories */}
-        <section className="py-12 px-6 bg-surface-container-low">
-          <div className="max-w-7xl mx-auto">
-            <div className="mb-8">
-              <span className="font-label uppercase tracking-widest text-secondary font-bold">Categories</span>
-              <h2 className="text-4xl md:text-6xl font-headline font-black mt-2">Pick your <span className="text-primary italic">plan.</span></h2>
+        {/* Categories / Plans: Asymmetric Bold Gallery */}
+        <section className="border-b border-outline-variant bg-surface-container-low py-14 md:py-[88px]">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8">
+            <div className="mb-10 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+              <div className="flex flex-col gap-1.5">
+                <span className="font-label text-xs font-medium tracking-wider text-secondary uppercase">
+                  Curated Subscriptions
+                </span>
+                <h2 className="font-headline text-3xl sm:text-4xl md:text-[50px] md:leading-[54px] md:tracking-[-1.4px] font-extrabold text-on-surface">
+                  Pick your plan.
+                </h2>
+              </div>
+              <p className="font-body text-[15px] leading-6 text-on-surface-variant max-w-md">
+                Every subscription adapts to Vegetarian or Non-Vegetarian preferences at the exact same price.
+              </p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+            <div className="flex flex-col md:flex-row gap-6 items-stretch">
               {[
-                { id: 'loss', title: 'Weight Loss', desc: 'Calorie-conscious, nutrient-dense meals.', img: '/weight-loss.jpg', badge: 'NEW' },
-                { id: 'gain', title: 'Muscle Gain', desc: 'Protein-heavy fuel for the grinders.', img: '/muscle-gain.jpg' },
-                { id: 'balanced', title: 'Balanced Diet', desc: 'Sustainable eating for everyday life.', img: '/assets/menu/08-spinach-corn-rice.jpg' }
-              ].map((cat, i) => (
-                <motion.div
-                  key={cat.id}
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: i * 0.1 }}
-                  onClick={() => onGetStarted(cat.id)}
-                  className="group relative overflow-hidden rounded-xl bg-surface-container-highest h-[500px] shadow-lg cursor-pointer"
+                {
+                  id: 'loss',
+                  title: 'Weight Loss',
+                  desc: 'Calorie-conscious, nutrient-dense meals crafted for steady progress.',
+                  img: '/assets/aistudio/fitopus_weight_loss_plan_png_7fddb357.png',
+                  alt: 'Weight Loss Mediterranean quinoa, roasted vegetables, and poached egg plate',
+                  badge: 'Most Popular',
+                },
+                {
+                  id: 'gain',
+                  title: 'Muscle Gain',
+                  desc: 'Protein-forward fuel crafted for strength and recovery.',
+                  img: '/assets/aistudio/fitopus_muscle_gain_plan_png_f25f23ef.png',
+                  alt: 'Muscle Gain grilled herb chicken, roasted sweet potato, and charred broccolini plate',
+                },
+                {
+                  id: 'balanced',
+                  title: 'Balanced Diet',
+                  desc: 'Sustainable eating tailored for everyday vitality.',
+                  img: '/assets/aistudio/fitopus_balanced_diet_plan_png_4ece2505.png',
+                  alt: 'Balanced Diet spiced paneer, herbed rice, avocado, chickpeas, and greens bowl',
+                },
+              ].map((plan) => (
+                <button
+                  key={plan.id}
+                  type="button"
+                  onClick={() => onGetStarted(plan.id)}
+                  className="group relative flex min-h-[380px] sm:min-h-[420px] w-full md:flex-1 md:hover:flex-[2] md:focus-visible:flex-[2] min-w-0 flex-col justify-end overflow-hidden rounded-3xl border border-outline-variant bg-obsidian text-left cursor-pointer transition-[flex] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
-                  <img src={cat.img} alt={cat.title} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" referrerPolicy="no-referrer" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-on-surface/80 via-transparent to-transparent"></div>
-                  <div className="absolute inset-x-0 bottom-10 flex flex-col items-center text-center px-10 text-white">
-                    <h3 className="text-4xl font-headline font-semibold mb-2">{cat.title}</h3>
-                    <p className="text-lg opacity-90">{cat.desc}</p>
-                  </div>
-                  {cat.badge && (
-                    <div className="absolute top-8 right-8 rotate-12">
-                      <span className="bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-headline font-bold shadow-lg">{cat.badge}</span>
-                    </div>
+                  <img
+                    src={plan.img}
+                    alt={plan.alt}
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-obsidian/92 via-obsidian/35 to-transparent" />
+
+                  {plan.badge && (
+                    <span className="absolute top-6 left-6 z-10 inline-flex items-center rounded-full bg-primary px-3.5 py-1 font-label text-[11px] font-semibold text-on-primary uppercase tracking-wider">
+                      {plan.badge}
+                    </span>
                   )}
-                </motion.div>
+
+                  <div className="relative z-10 flex flex-col gap-2 p-7 text-on-obsidian w-full">
+                    <span className="font-label text-xs font-semibold text-primary uppercase tracking-wider tabular-nums">
+                      From ₹{getPerMealRate(plan.id, '2week')}/meal
+                    </span>
+                    <h3 className="font-headline text-2xl sm:text-3xl font-bold tracking-tight leading-tight whitespace-nowrap">
+                      {plan.title}
+                    </h3>
+                    <p className="font-body text-sm sm:text-[15px] leading-6 text-on-obsidian-muted max-w-md">
+                      {plan.desc}
+                    </p>
+                    <div className="flex items-center gap-1.5 pt-1 font-label text-xs font-semibold text-primary uppercase tracking-wider opacity-0 max-h-0 overflow-hidden transition-all duration-300 group-hover:opacity-100 group-hover:max-h-8 group-focus-visible:opacity-100 group-focus-visible:max-h-8">
+                      <span>Customize plan</span>
+                      <span className="material-symbols-outlined text-sm" aria-hidden="true">
+                        arrow_forward
+                      </span>
+                    </div>
+                  </div>
+                </button>
               ))}
             </div>
           </div>
         </section>
 
         {/* On the Menu: Season 01 Preview */}
-        <section className="py-16 px-6 bg-white border-y border-[#E5E2DC]">
-          <div className="max-w-7xl mx-auto">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b-2 border-[#111111] mb-10">
-              <div>
-                <p className="font-menu-sans text-xs font-semibold uppercase tracking-[0.18em] text-[#78736A]">
+        <section id="menu" className="border-b border-outline-variant bg-surface-container-lowest py-14 md:py-[88px]">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8">
+            <div className="mb-10 flex flex-col gap-5 border-b-2 border-obsidian pb-6 md:flex-row md:items-end md:justify-between">
+              <div className="flex flex-col gap-1.5">
+                <span className="font-label text-xs font-medium tracking-wider text-on-surface-variant uppercase">
                   Season 01 · Macro-Calculated · High Protein
-                </p>
-                <h2 className="font-menu-serif text-4xl md:text-5xl font-bold text-[#111111] mt-2 tracking-tight">
+                </span>
+                <h2 className="font-headline text-3xl sm:text-4xl md:text-[50px] md:leading-[54px] md:tracking-[-1.4px] font-extrabold text-on-surface">
                   On the Menu.
                 </h2>
               </div>
-              <button
-                onClick={onViewMenu}
-                className="self-start sm:self-auto px-6 py-3 bg-[#111111] hover:bg-[#FFC815] text-white hover:text-[#111111] font-menu-sans font-bold text-xs tracking-widest uppercase rounded-full transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                Explore All 12 Dishes →
-              </button>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <div
+                  className="flex items-center gap-1 rounded-full border border-outline-variant bg-surface p-1 overflow-x-auto"
+                  role="tablist"
+                  aria-label="Filter dishes by meal time"
+                >
+                  {(['All', 'Breakfast', 'Lunch', 'Dinner'] as const).map((tab) => {
+                    const active = menuFilter === tab;
+                    return (
+                      <button
+                        key={tab}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => setMenuFilter(tab)}
+                        className={`rounded-full px-3.5 py-1.5 font-label text-xs font-medium tracking-wider uppercase transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                          active
+                            ? 'bg-obsidian text-on-obsidian'
+                            : 'text-on-surface-variant hover:text-on-surface'
+                        }`}
+                      >
+                        {tab}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={onViewMenu}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full border border-obsidian bg-obsidian px-5 py-2.5 text-on-obsidian transition-colors hover:bg-primary hover:text-on-primary hover:border-primary whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <span className="font-body text-sm font-bold">Explore all 12 dishes</span>
+                  <span className="material-symbols-outlined text-base" aria-hidden="true">
+                    arrow_forward
+                  </span>
+                </button>
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
-              {LANDING_PREVIEW_DISHES.map((dish, idx) => (
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 items-stretch">
+              {filteredPreviewDishes.map((dish, idx) => (
                 <motion.article
                   key={dish.id}
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: idx * 0.08 }}
+                  transition={{ delay: idx * 0.06, duration: 0.35 }}
                   onClick={onViewMenu}
-                  className="group cursor-pointer flex flex-col"
+                  className="group cursor-pointer flex h-full flex-col overflow-hidden rounded-3xl border border-outline-variant bg-surface transition-transform duration-300 hover:-translate-y-1"
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F5F3EE]">
+                  <div className="relative aspect-video w-full overflow-hidden bg-surface-container">
                     <img
                       src={dish.image}
                       alt={dish.title}
                       loading="lazy"
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
+                      className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                     />
-                    <div className="absolute top-0 left-0 w-9 h-9 bg-[#FFC815] text-[#111111] flex items-center justify-center font-menu-serif font-bold text-xs tabular-nums">
+                    <span className="absolute top-2.5 left-2.5 inline-flex items-center justify-center rounded bg-primary px-2 py-0.5 font-label text-xs font-semibold text-on-primary tabular-nums">
                       {dish.number}
-                    </div>
+                    </span>
                   </div>
 
-                  <div className="grid grid-cols-2 border border-t-0 border-[#E5E2DC] bg-white">
-                    <div className="py-2.5 px-3 text-center border-r border-[#E5E2DC]">
-                      <div className="font-menu-sans font-bold text-sm text-[#111111] tabular-nums">
+                  <div className="grid grid-cols-2 bg-obsidian text-on-obsidian">
+                    <div className="py-2.5 px-4 text-center border-r border-obsidian-border">
+                      <div className="font-label text-xs font-semibold text-primary tabular-nums">
                         ≈{dish.kcal}
                       </div>
-                      <div className="font-menu-sans text-[9px] font-semibold tracking-[0.14em] text-[#78736A] uppercase">
+                      <div className="font-label text-[10px] tracking-wider text-on-obsidian-muted uppercase mt-0.5">
                         KCAL
                       </div>
                     </div>
-                    <div className="py-2.5 px-3 text-center">
-                      <div className="font-menu-sans font-bold text-sm text-[#111111] tabular-nums">
+                    <div className="py-2.5 px-4 text-center">
+                      <div className="font-label text-xs font-semibold text-on-obsidian tabular-nums">
                         ≈{dish.proteinGrams}g
                       </div>
-                      <div className="font-menu-sans text-[9px] font-semibold tracking-[0.14em] text-[#78736A] uppercase">
+                      <div className="font-label text-[10px] tracking-wider text-on-obsidian-muted uppercase mt-0.5">
                         PROTEIN
                       </div>
                     </div>
                   </div>
 
-                  <div className="pt-3.5">
-                    <h3 className="font-menu-serif font-bold text-lg text-[#111111] leading-snug group-hover:text-[#9A7400] transition-colors">
-                      {dish.title}
-                    </h3>
-                    {dish.subtitle && (
-                      <p className="font-menu-sans text-xs text-[#5C5852] mt-1 line-clamp-1">
-                        {dish.subtitle}
+                  <div className="flex flex-1 flex-col justify-between p-4">
+                    <div>
+                      <h3 className="font-headline text-xl font-bold tracking-tight text-on-surface group-hover:text-secondary transition-colors">
+                        {dish.title}
+                      </h3>
+                      <p className="font-body text-[13px] leading-5 text-on-surface-variant mt-1.5">
+                        {dish.subtitle || DISH_DESCRIPTIONS[dish.id] || 'Macro-calculated chef preparation'}
                       </p>
-                    )}
-                    <p className="font-menu-sans text-[11px] text-[#78736A] mt-2">
+                    </div>
+                    <p className="font-label text-[11px] font-medium tracking-wider text-secondary uppercase mt-4">
                       {dish.category} · {getDietLabel(dish.diet)}
                     </p>
                   </div>
@@ -280,174 +502,208 @@ export default function LandingScreen({ onGetStarted, onViewMenu, onNavigateToRo
           </div>
         </section>
 
-        {/* Testimonials */}
-        <section className="py-14 px-6 bg-surface overflow-hidden">
-          <div className="max-w-7xl mx-auto">
-            <div className="mb-10 text-center">
-              <h2 className="text-4xl md:text-7xl font-headline font-black tracking-tighter uppercase italic drop-shadow-sm">Real Talk.</h2>
-              <p className="text-xl text-on-surface-variant">Hear it from the community.</p>
+        {/* Community: Dark Obsidian Contrast Band */}
+        <section id="community" className="bg-obsidian text-on-obsidian border-b border-obsidian-border py-14 md:py-[88px]">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8">
+            <div className="mb-10 flex flex-col items-center text-center gap-2">
+              <span className="font-label text-xs font-medium tracking-wider text-primary uppercase">
+                Community Notes
+              </span>
+              <h2 className="font-headline text-3xl sm:text-4xl md:text-[50px] md:leading-[54px] md:tracking-[-1.4px] font-extrabold text-on-obsidian">
+                Built for people who <span className="text-primary">show up daily.</span>
+              </h2>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 justify-items-center">
-              {[
-                { 
-                  bg: 'bg-primary-container', 
-                  text: 'on-surface', 
-                  quote: '"Finally, a meal service that doesn\'t taste like cardboard. The flavors are actually insane."', 
-                  author: 'Jordan L.', 
-                  role: 'Graphic Designer', 
-                  rotate: '-rotate-2',
-                  img: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150&h=150&auto=format&fit=crop'
-                },
-                { 
-                  bg: 'bg-secondary-container', 
-                  text: 'on-secondary-container', 
-                  quote: '"Muscle gain without the chicken-and-rice burnout. Fitopus is literally a cheat code."', 
-                  author: 'Marcus T.', 
-                  role: 'Personal Trainer', 
-                  rotate: 'rotate-1',
-                  img: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=150&h=150&auto=format&fit=crop'
-                },
-                { 
-                  bg: 'bg-surface-variant', 
-                  text: 'on-tertiary-container', 
-                  quote: '"The convenience is life-changing, but the taste is what keeps me here. Every meal feels like a treat."', 
-                  author: 'Sarah K.', 
-                  role: 'Yoga Instructor', 
-                  rotate: '-rotate-1',
-                  img: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=150&h=150&auto=format&fit=crop'
-                }
-              ].map((t, i) => (
-                <motion.div 
-                  key={i}
-                  initial={{ opacity: 0, x: i % 2 === 0 ? -20 : 20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  className={`w-full p-10 ${t.bg} rounded-xl ${t.rotate} shadow-lg flex flex-col h-full`}
+
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3 items-stretch">
+              {TESTIMONIALS.map((t, i) => (
+                <motion.article
+                  key={t.name}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.08, duration: 0.4 }}
+                  className="flex h-full flex-col justify-between gap-6 rounded-3xl border border-obsidian-border bg-obsidian-elevated p-7 sm:p-8"
                 >
-                  <div className="flex gap-0.5 mb-6">
-                    {[1,2,3,4,5].map(s => (
-                      <span key={s} className={`text-xl text-${t.text}`}>★</span>
-                    ))}
-                  </div>
-                  <p className={`text-2xl font-headline font-bold text-${t.text} mb-8 italic flex-grow leading-tight`}>{t.quote}</p>
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-full overflow-hidden bg-surface flex-shrink-0 border-2 border-white/20">
-                      <img src={t.img} alt={t.author} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+                  <div className="flex flex-col gap-4">
+                    <div className="flex items-center gap-1 text-primary" aria-label="5 out of 5 stars">
+                      {[1, 2, 3, 4, 5].map((s) => (
+                        <span
+                          key={s}
+                          className="material-symbols-outlined material-symbols-filled text-base"
+                          aria-hidden="true"
+                        >
+                          star
+                        </span>
+                      ))}
                     </div>
-                    <div>
-                      <p className={`font-bold text-${t.text}`}>{t.author}</p>
-                      <p className={`text-sm opacity-70 text-${t.text}`}>{t.role}</p>
+                    <blockquote className="font-headline text-lg sm:text-[20px] font-bold leading-7 text-on-obsidian">
+                      “{t.quote}”
+                    </blockquote>
+                  </div>
+
+                  <div className="flex items-center gap-3.5 border-t border-obsidian-border pt-4">
+                    <div className="h-11 w-11 rounded-full bg-primary/15 border border-primary/40 flex items-center justify-center font-label text-xs font-semibold text-primary shrink-0">
+                      {getInitials(t.name)}
+                    </div>
+                    <div className="min-w-0">
+                      <p className="font-body text-sm font-bold text-on-obsidian truncate">{t.name}</p>
+                      <p className="font-body text-xs text-on-obsidian-muted truncate">{t.role}</p>
+                      <p className="font-label text-[10px] text-primary uppercase tracking-wider mt-0.5">
+                        {t.goal}
+                      </p>
                     </div>
                   </div>
-                </motion.div>
+                </motion.article>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Roots by Fitopus Feature Spotlight */}
+        {/* Roots by Fitopus Labs: Deep Botanical Pine */}
         {onNavigateToRoots && (
-          <section className="py-10 px-6">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              className="max-w-5xl mx-auto bg-[#F7F4EE] border border-[#DDD5C0] rounded-2xl p-8 sm:p-12 shadow-sm text-[#1F2E20] relative overflow-hidden"
-            >
-              <div className="grid md:grid-cols-12 gap-8 items-center">
-                <div className="md:col-span-8 space-y-4">
-                  <div className="inline-flex items-center gap-2 bg-[#EBE4D2] px-3.5 py-1.5 rounded-full border border-[#D5CAA8]">
-                    <span className="w-2 h-2 rounded-full bg-[#2F4E31]" />
-                    <span className="font-mono text-[10px] tracking-widest uppercase font-bold text-[#556753]">
-                      NEW FROM FITOPUS LABS
+          <section id="roots" className="bg-surface py-14 md:py-[88px]">
+            <div className="mx-auto max-w-7xl px-5 sm:px-8">
+              <div className="grid grid-cols-1 items-center gap-8 rounded-3xl bg-secondary p-7 sm:p-10 md:p-12 text-on-secondary md:grid-cols-12">
+                <div className="flex flex-col items-start gap-4 md:col-span-7">
+                  <div className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-1 text-on-primary">
+                    <span className="inline-block h-2 w-2 rounded-full bg-on-primary" />
+                    <span className="font-label text-xs font-semibold tracking-wider uppercase">
+                      New from Fitopus Labs
                     </span>
                   </div>
-                  <RootsLogo size="md" />
-                  <p className="text-base text-[#465745] font-medium leading-relaxed max-w-xl">
-                    Experience urban hydroponic microgreens harvested at the peak cotyledon stage. Up to 40× concentrated phytonutrients, zero pesticides, and delivered same-day across Bengaluru.
+
+                  <h2 className="font-headline text-3xl sm:text-4xl md:text-[50px] md:leading-[54px] md:tracking-[-1.4px] font-extrabold text-on-secondary">
+                    Roots by Fitopus
+                  </h2>
+
+                  <p className="font-body text-base sm:text-lg leading-7 text-secondary-container max-w-prose">
+                    Urban hydroponic microgreens harvested at the peak cotyledon stage. Up to 40× concentrated phytonutrients, zero pesticides, and delivered same-day across Bengaluru.
                   </p>
-                  <div className="flex flex-wrap items-center gap-3 pt-2">
+
+                  <div className="w-full max-w-lg border-t border-on-secondary/20 pt-4 mt-1">
+                    <p className="font-label text-xs font-medium tracking-wider text-primary uppercase mb-2">
+                      Seasonal Harvest Varieties
+                    </p>
+                    <ul className="divide-y divide-on-secondary/15 font-label text-xs text-secondary-container">
+                      <li className="flex items-center justify-between py-2.5">
+                        <span className="text-on-secondary font-medium">Sunflower Greens</span>
+                        <span>Protein Rich</span>
+                      </li>
+                      <li className="flex items-center justify-between py-2.5">
+                        <span className="text-on-secondary font-medium">Sweet Pea Shoots</span>
+                        <span>Vitamins A &amp; C</span>
+                      </li>
+                      <li className="flex items-center justify-between py-2.5">
+                        <span className="text-on-secondary font-medium">Broccoli (Round Green)</span>
+                        <span>Sulforaphane</span>
+                      </li>
+                      <li className="flex items-center justify-between py-2.5">
+                        <span className="text-on-secondary font-medium">Roots Signature Mix Box</span>
+                        <span className="text-primary font-semibold">Chef Sampler</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center md:justify-start gap-4 pt-3 w-full md:w-auto">
                     <button
+                      type="button"
                       onClick={onNavigateToRoots}
-                      className="bg-[#1F2E20] text-[#F7F4EE] hover:bg-[#2F4531] px-6 py-3 rounded-full text-xs font-bold tracking-wide transition-all shadow-sm active:scale-95 flex items-center gap-2"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-on-primary transition-colors hover:bg-surface hover:text-on-surface active:scale-95 cursor-pointer"
                     >
-                      <span>Explore 8 Harvest Varieties</span>
-                      <span className="text-[#C28B52]">→</span>
+                      <span className="material-symbols-outlined text-base" aria-hidden="true">
+                        eco
+                      </span>
+                      <span className="font-body text-sm font-bold">Explore 8 harvest varieties</span>
                     </button>
-                    <span className="text-xs font-mono text-[#6E806B]">
+                    <span className="font-label text-xs text-secondary-container tabular-nums text-center sm:text-left">
                       Fresh harvest boxes from ₹120 · WhatsApp Order
                     </span>
                   </div>
                 </div>
 
-                <div className="md:col-span-4 bg-[#EFE9DC] border border-[#DDD5C0] rounded-xl p-5 space-y-3 font-mono text-xs text-[#4F604E]">
-                  <p className="font-bold text-[#1F2E20] uppercase tracking-wider text-[11px]">HARVEST VARIETIES</p>
-                  <ul className="space-y-1.5 text-[11px]">
-                    <li className="flex items-center justify-between">
-                      <span>• Sunflower Greens</span>
-                      <span className="text-[#849581]">Protein Rich</span>
-                    </li>
-                    <li className="flex items-center justify-between">
-                      <span>• Sweet Pea Shoots</span>
-                      <span className="text-[#849581]">Vit A &amp; C</span>
-                    </li>
-                    <li className="flex items-center justify-between">
-                      <span>• Broccoli (Round Green)</span>
-                      <span className="text-[#849581]">Sulforaphane</span>
-                    </li>
-                    <li className="flex items-center justify-between">
-                      <span>• Roots Signature Mix Box</span>
-                      <span className="text-[#C28B52] font-bold">Chef Sampler</span>
-                    </li>
-                  </ul>
+                <div className="md:col-span-5">
+                  <div
+                    onClick={onNavigateToRoots}
+                    className="group cursor-pointer aspect-[4/3] w-full overflow-hidden rounded-2xl border border-on-secondary/20 bg-obsidian"
+                  >
+                    <img
+                      src="/assets/aistudio/fitopus_roots_microgreens_png_17b7a441.png"
+                      alt="Fresh hydroponic sunflower and pea shoot microgreens in ceramic tray by Roots by Fitopus"
+                      className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </section>
         )}
 
-        {/* CTA */}
-        <section className="py-12 px-6">
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            className="max-w-5xl mx-auto bg-tertiary text-surface rounded-xl p-8 md:p-16 text-center relative overflow-hidden shadow-2xl"
-          >
-            <div className="absolute top-0 left-0 w-full h-full opacity-20 pointer-events-none select-none">
-              <div className="absolute top-6 left-6 text-[8rem] font-black rotate-[-12deg] font-headline leading-none">YUM</div>
-              <div className="absolute bottom-6 right-6 text-[8rem] font-black rotate-[12deg] font-headline leading-none">FRESH</div>
-            </div>
-            <div className="relative z-10">
-              <h2 className="text-4xl md:text-6xl font-headline font-black mb-8 leading-tight">Ready to fuel <br/> your vibe?</h2>
-              <p className="text-xl mb-12 opacity-90 max-w-lg mx-auto font-medium">Join 10k+ people eating better every single day. First week is 20% off.</p>
-              <button 
-                onClick={() => onGetStarted()}
-                className="w-full sm:w-auto bg-primary-container text-on-primary-container text-base sm:text-xl font-headline font-black py-4 sm:py-6 px-6 sm:px-16 rounded-full hover:scale-105 active:scale-95 transition-all shadow-[0_15px_30px_rgba(254,231,5,0.3)] mx-auto block"
-              >
-                START YOUR SUBSCRIPTION
-              </button>
-            </div>
-          </motion.div>
+        {/* Bold Brand Yellow Statement CTA */}
+        <section className="bg-primary text-on-primary py-16 md:py-[88px]">
+          <div className="mx-auto flex max-w-5xl flex-col items-center gap-6 px-5 sm:px-8 text-center">
+            <span className="font-label text-xs font-semibold tracking-wider uppercase text-on-primary">
+              Fresh Daily in Bengaluru
+            </span>
+            <h2 className="font-display text-4xl sm:text-5xl md:text-[64px] md:leading-[68px] md:tracking-[-2px] font-extrabold text-on-primary [text-wrap:balance] max-w-3xl">
+              Ready to nourish your everyday?
+            </h2>
+            <p className="font-body text-base sm:text-lg leading-7 text-on-primary/85 max-w-lg">
+              Start with a 3-Day Trial or pick a Mon–Fri rhythm. Same transparent pricing for Veg &amp; Non-Veg plans.
+            </p>
+            <button
+              type="button"
+              onClick={() => onGetStarted()}
+              className="mt-2 w-full sm:w-auto inline-flex items-center justify-center rounded-full bg-obsidian px-9 py-4 text-on-obsidian transition-colors hover:bg-secondary hover:text-on-secondary active:scale-95 cursor-pointer"
+            >
+              <span className="font-body text-sm font-bold">Start your subscription</span>
+            </button>
+          </div>
         </section>
       </main>
 
-      <footer className="w-full rounded-t-[3rem] mt-8 bg-primary-container text-on-surface">
-        <div className="flex flex-col items-center justify-center p-10 w-full text-center">
-          <div className="text-4xl font-black mb-4 font-headline italic tracking-tighter">Fitopus</div>
-          <div className="flex flex-wrap justify-center items-center gap-8 mb-6">
-            {['Manifesto', 'Privacy Policy', 'Terms of Vibes', 'Contact Us'].map(l => (
-              <a key={l} className="font-label uppercase tracking-widest text-xs font-bold hover:tracking-[0.15em] transition-all opacity-70 hover:opacity-100" href="#">{l}</a>
-            ))}
+      {/* Dark Obsidian Footer */}
+      <footer className="border-t border-obsidian-border bg-obsidian py-10 text-on-obsidian">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-5 sm:px-8 md:flex-row">
+          <div className="flex flex-col items-center gap-1.5 md:items-start">
+            <span className="font-display text-2xl font-bold text-primary">Fitopus</span>
+            <p className="font-label text-xs text-on-obsidian-muted text-center md:text-left">
+              © 2026 Fitopus · Crafted Fresh Daily in Bengaluru.
+            </p>
+          </div>
+
+          <nav className="flex flex-wrap items-center justify-center gap-6" aria-label="Footer">
+            <button
+              type="button"
+              onClick={onViewMenu}
+              className="font-label text-xs text-on-obsidian-muted hover:text-on-obsidian uppercase tracking-wider transition-colors cursor-pointer"
+            >
+              Menu
+            </button>
+            <button
+              type="button"
+              onClick={() => onGetStarted()}
+              className="font-label text-xs text-on-obsidian-muted hover:text-on-obsidian uppercase tracking-wider transition-colors cursor-pointer"
+            >
+              Plans
+            </button>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-label text-xs text-on-obsidian-muted hover:text-on-obsidian uppercase tracking-wider transition-colors"
+            >
+              Contact Us
+            </a>
             {onNavigateToRoots && (
               <button
+                type="button"
                 onClick={onNavigateToRoots}
-                className="font-label uppercase tracking-widest text-xs font-bold text-[#1F2E20] hover:tracking-[0.15em] transition-all bg-[#EAE3D2] px-3 py-1 rounded-full border border-[#D5CBB4]"
+                className="font-label text-xs text-primary hover:text-on-obsidian uppercase tracking-wider transition-colors cursor-pointer"
               >
-                🌱 Roots Microgreens
+                Roots Microgreens
               </button>
             )}
-          </div>
-          <p className="font-label uppercase tracking-widest text-[10px] opacity-60">
-            © 2026 Fitopus. Stay Kinetic. Stay Joyful.
-          </p>
+          </nav>
         </div>
       </footer>
     </div>
