@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Subscription, MealType, PrimaryGoal, PlanDuration } from '../types';
-import { PLAN_DURATIONS, PRIMARY_GOALS, MEAL_BASE_PRICE } from '../constants';
+import { PLAN_DURATIONS, PRIMARY_GOALS, getPerMealRate } from '../constants';
 
 interface BuilderScreenProps {
   subscription: Subscription;
@@ -32,7 +32,8 @@ export default function BuilderScreen({
 
   const days = currentDuration.days;
   const mealCount = subscription.mealsPerDay.length;
-  const perDayCost = MEAL_BASE_PRICE * mealCount;
+  const perMealRate = getPerMealRate(subscription.primaryGoalId, subscription.durationId);
+  const perDayCost = Math.round(perMealRate * mealCount);
 
   const STEPS = [
     { num: 1, title: 'Your Goal', subtitle: currentGoal.name },
@@ -286,7 +287,9 @@ export default function BuilderScreen({
                   <div className="grid sm:grid-cols-3 gap-4">
                     {PLAN_DURATIONS.map((dur) => {
                       const isSelected = subscription.durationId === dur.id;
-                      const price = MEAL_BASE_PRICE * mealCount * dur.days;
+                      const planRate = getPerMealRate(subscription.primaryGoalId, dur.id);
+                      const price = Math.round(planRate * mealCount * dur.days);
+                      const planPerDayCost = Math.round(planRate * mealCount);
                       return (
                         <button
                           key={dur.id}
@@ -317,7 +320,7 @@ export default function BuilderScreen({
                               ₹{price}
                             </span>
                             <span className="text-[10px] text-on-surface-variant font-medium">
-                              ₹{perDayCost}/day (₹250/meal)
+                              ₹{planPerDayCost}/day (₹{Math.round(planRate)}/meal)
                             </span>
                           </div>
                         </button>
@@ -472,7 +475,7 @@ export default function BuilderScreen({
                   </span>
                 </div>
                 <p className="text-xs text-slate-400">
-                  That's approximately ₹{perDayCost}/day (₹250/meal)
+                  That's approximately ₹{perDayCost}/day (₹{Math.round(perMealRate)}/meal)
                 </p>
               </div>
 

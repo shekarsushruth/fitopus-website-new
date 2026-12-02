@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { MealType, Subscription } from '../types';
+import { LANDING_PREVIEW_DISHES, getDietLabel } from '../data/menu';
 import RootsLogo from './roots/RootsLogo';
 
 interface LandingScreenProps {
@@ -75,8 +76,7 @@ export default function LandingScreen({ onGetStarted, onViewMenu, onNavigateToRo
                 )}
               </div>
               <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-extrabold text-on-surface leading-[1.05] tracking-tight mb-8">
-                Every version of you deserves a healthier beginning and <br />
-                <span className="text-secondary italic">It all starts with one healthy meal.</span>
+                A healthier you starts with one good meal.
               </h1>
               <div className="space-y-3 max-w-xl mb-10 text-base md:text-lg text-on-surface-variant font-medium leading-relaxed">
                 <p>
@@ -86,16 +86,16 @@ export default function LandingScreen({ onGetStarted, onViewMenu, onNavigateToRo
                   <strong className="font-bold text-on-surface">With daily meal subscriptions tailored to your goals</strong>, we make looking after yourself one less thing to worry about.
                 </p>
               </div>
-              <div className="flex flex-wrap items-center gap-4">
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-4">
                 <button
                   onClick={() => onGetStarted()}
-                  className="bg-on-surface text-surface py-5 px-10 rounded-full font-headline font-bold text-lg hover:scale-105 active:scale-95 transition-all shadow-xl"
+                  className="w-full sm:w-auto bg-on-surface text-surface py-4 sm:py-5 px-8 sm:px-10 rounded-full font-headline font-bold text-base sm:text-lg hover:scale-105 active:scale-95 transition-all shadow-xl text-center"
                 >
                   Get started
                 </button>
                 <button
                   onClick={onViewMenu}
-                  className="text-on-surface font-headline font-bold text-lg underline underline-offset-4 opacity-75 hover:opacity-100 transition-opacity"
+                  className="w-full sm:w-auto text-center text-on-surface font-headline font-bold text-base sm:text-lg underline underline-offset-4 opacity-75 hover:opacity-100 transition-opacity"
                 >
                   Explore our menu →
                 </button>
@@ -171,7 +171,7 @@ export default function LandingScreen({ onGetStarted, onViewMenu, onNavigateToRo
               {[
                 { id: 'loss', title: 'Weight Loss', desc: 'Calorie-conscious, nutrient-dense meals.', img: '/weight-loss.jpg', badge: 'NEW' },
                 { id: 'gain', title: 'Muscle Gain', desc: 'Protein-heavy fuel for the grinders.', img: '/muscle-gain.jpg' },
-                { id: 'balanced', title: 'Balanced Diet', desc: 'Sustainable eating for everyday life.', img: 'https://plus.unsplash.com/premium_photo-1701113208728-51959e2d8834?w=800&h=500&fit=crop&q=80' }
+                { id: 'balanced', title: 'Balanced Diet', desc: 'Sustainable eating for everyday life.', img: '/assets/menu/08-spinach-corn-rice.jpg' }
               ].map((cat, i) => (
                 <motion.div
                   key={cat.id}
@@ -193,6 +193,88 @@ export default function LandingScreen({ onGetStarted, onViewMenu, onNavigateToRo
                     </div>
                   )}
                 </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* On the Menu: Season 01 Preview */}
+        <section className="py-16 px-6 bg-white border-y border-[#E5E2DC]">
+          <div className="max-w-7xl mx-auto">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b-2 border-[#111111] mb-10">
+              <div>
+                <p className="font-menu-sans text-xs font-semibold uppercase tracking-[0.18em] text-[#78736A]">
+                  Season 01 · Macro-Calculated · High Protein
+                </p>
+                <h2 className="font-menu-serif text-4xl md:text-5xl font-bold text-[#111111] mt-2 tracking-tight">
+                  On the Menu.
+                </h2>
+              </div>
+              <button
+                onClick={onViewMenu}
+                className="self-start sm:self-auto px-6 py-3 bg-[#111111] hover:bg-[#FFC815] text-white hover:text-[#111111] font-menu-sans font-bold text-xs tracking-widest uppercase rounded-full transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                Explore All 12 Dishes →
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
+              {LANDING_PREVIEW_DISHES.map((dish, idx) => (
+                <motion.article
+                  key={dish.id}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: idx * 0.08 }}
+                  onClick={onViewMenu}
+                  className="group cursor-pointer flex flex-col"
+                >
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F5F3EE]">
+                    <img
+                      src={dish.image}
+                      alt={dish.title}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
+                    />
+                    <div className="absolute top-0 left-0 w-9 h-9 bg-[#FFC815] text-[#111111] flex items-center justify-center font-menu-serif font-bold text-xs tabular-nums">
+                      {dish.number}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 border border-t-0 border-[#E5E2DC] bg-white">
+                    <div className="py-2.5 px-3 text-center border-r border-[#E5E2DC]">
+                      <div className="font-menu-sans font-bold text-sm text-[#111111] tabular-nums">
+                        ≈{dish.kcal}
+                      </div>
+                      <div className="font-menu-sans text-[9px] font-semibold tracking-[0.14em] text-[#78736A] uppercase">
+                        KCAL
+                      </div>
+                    </div>
+                    <div className="py-2.5 px-3 text-center">
+                      <div className="font-menu-sans font-bold text-sm text-[#111111] tabular-nums">
+                        ≈{dish.proteinGrams}g
+                      </div>
+                      <div className="font-menu-sans text-[9px] font-semibold tracking-[0.14em] text-[#78736A] uppercase">
+                        PROTEIN
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="pt-3.5">
+                    <h3 className="font-menu-serif font-bold text-lg text-[#111111] leading-snug group-hover:text-[#9A7400] transition-colors">
+                      {dish.title}
+                    </h3>
+                    {dish.subtitle && (
+                      <p className="font-menu-sans text-xs text-[#5C5852] mt-1 line-clamp-1">
+                        {dish.subtitle}
+                      </p>
+                    )}
+                    <p className="font-menu-sans text-[11px] text-[#78736A] mt-2">
+                      {dish.category} · {getDietLabel(dish.diet)}
+                    </p>
+                  </div>
+                </motion.article>
               ))}
             </div>
           </div>
@@ -338,7 +420,7 @@ export default function LandingScreen({ onGetStarted, onViewMenu, onNavigateToRo
               <p className="text-xl mb-12 opacity-90 max-w-lg mx-auto font-medium">Join 10k+ people eating better every single day. First week is 20% off.</p>
               <button 
                 onClick={() => onGetStarted()}
-                className="bg-primary-container text-on-primary-container text-xl font-headline font-black py-6 px-16 rounded-full hover:scale-105 active:scale-95 transition-all shadow-[0_15px_30px_rgba(254,231,5,0.3)]"
+                className="w-full sm:w-auto bg-primary-container text-on-primary-container text-base sm:text-xl font-headline font-black py-4 sm:py-6 px-6 sm:px-16 rounded-full hover:scale-105 active:scale-95 transition-all shadow-[0_15px_30px_rgba(254,231,5,0.3)] mx-auto block"
               >
                 START YOUR SUBSCRIPTION
               </button>

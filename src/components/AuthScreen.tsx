@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { db } from '../lib/firebase';
 import { UserProfile, Subscription, PrimaryGoal, PlanDuration } from '../types';
-import { PRIMARY_GOALS, PLAN_DURATIONS, isBengaluruPincode, MEAL_BASE_PRICE } from '../constants';
+import { PRIMARY_GOALS, PLAN_DURATIONS, isBengaluruPincode, getPerMealRate } from '../constants';
 
 interface AuthScreenProps {
   subscription: Subscription;
@@ -150,7 +150,7 @@ export default function AuthScreen({ subscription, onProfileSubmit, onBack, onVi
               </div>
               <div className="flex justify-between items-center text-slate-300">
                 <span>Rate:</span>
-                <span className="font-bold text-white">₹{MEAL_BASE_PRICE} / meal</span>
+                <span className="font-bold text-white">₹{Math.round(getPerMealRate(subscription.primaryGoalId, subscription.durationId))} / meal</span>
               </div>
               <div className="flex justify-between items-center text-slate-300">
                 <span>Doorstep Delivery:</span>

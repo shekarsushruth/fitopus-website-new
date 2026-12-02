@@ -35,7 +35,7 @@ export const PRIMARY_GOALS: PrimaryGoal[] = [
     protein: '55g–70g',
     imageUrl: '/weight-loss.jpg',
     description: 'Lean proteins, high dietary fiber, and smart carbs that keep you full without calorie spikes.',
-    sampleDish: 'Spiced Paneer/Chicken Cheela & Ranch Bowl'
+    sampleDish: 'Protein Cheela & Ranch Salad'
   },
   { 
     id: 'gain', 
@@ -45,7 +45,7 @@ export const PRIMARY_GOALS: PrimaryGoal[] = [
     protein: '95g–120g',
     imageUrl: '/muscle-gain.jpg',
     description: 'Calorie-dense, clean fuel packed with lean poultry, paneer, whole grains, and recovery micronutrients.',
-    sampleDish: 'Peri Peri Grilled Chicken/Tofu with Mexican Brown Rice'
+    sampleDish: 'Mexican Rice Bowl & Loaded Veggie Rice'
   },
   { 
     id: 'balanced', 
@@ -53,9 +53,9 @@ export const PRIMARY_GOALS: PrimaryGoal[] = [
     tagline: 'Steady energy throughout workdays',
     kcal: 1800, 
     protein: '70g–85g',
-    imageUrl: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&auto=format&fit=crop&q=80',
+    imageUrl: '/assets/menu/08-spinach-corn-rice.jpg',
     description: 'Harmonious split of complex carbs, healthy fats, and quality protein designed to prevent afternoon brain fog.',
-    sampleDish: 'Spinach Corn Herb Bowl & Tikka Wrap'
+    sampleDish: 'Spinach Corn Rice & Peri Peri Wrap'
   },
 ];
 
@@ -74,52 +74,52 @@ export interface MealItem {
 
 export const FEATURED_MEALS: MealItem[] = [
   {
-    id: 'm1',
-    name: 'Moong Dal Keema Dosa with Coconut Dip',
+    id: 'moong-keema-dosa',
+    name: 'Moong Keema Dosa',
     category: 'Breakfast',
     kcal: 380,
-    protein: '22g',
+    protein: '33g',
     carbs: '42g',
+    fats: '10g',
+    isVeg: true,
+    image: '/assets/menu/01-moong-keema-dosa.jpg',
+    tags: ['High Protein', 'Season 01']
+  },
+  {
+    id: 'tikka-sandwich',
+    name: 'Tikka Sandwich',
+    category: 'Breakfast',
+    kcal: 410,
+    protein: '30g',
+    carbs: '44g',
     fats: '12g',
     isVeg: true,
-    image: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=600&auto=format&fit=crop&q=80',
-    tags: ['High Protein', 'Gluten Free']
+    image: '/assets/menu/02-tikka-sandwich.jpg',
+    tags: ['Chicken or Paneer', 'High Protein']
   },
   {
-    id: 'm2',
-    name: 'Grilled Tikka Sourdough Sandwich',
-    category: 'Breakfast',
-    kcal: 440,
-    protein: '28g',
-    carbs: '48g',
-    fats: '14g',
-    isVeg: false,
-    image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600&auto=format&fit=crop&q=80',
-    tags: ['Chef Special', 'Quick Energy']
-  },
-  {
-    id: 'm3',
-    name: 'Mexican Brown Rice with Grilled Mushrooms & Paneer',
+    id: 'mexican-rice-bowl',
+    name: 'Mexican Rice Bowl',
     category: 'Lunch',
-    kcal: 520,
-    protein: '32g',
-    carbs: '60g',
+    kcal: 630,
+    protein: '40g',
+    carbs: '64g',
+    fats: '18g',
+    isVeg: false,
+    image: '/assets/menu/06-mexican-rice-bowl.jpg',
+    tags: ['Grilled Chicken', 'Creamy Mushrooms']
+  },
+  {
+    id: 'spinach-corn-rice',
+    name: 'Spinach Corn Rice',
+    category: 'Lunch',
+    kcal: 620,
+    protein: '30g',
+    carbs: '68g',
     fats: '16g',
     isVeg: true,
-    image: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&auto=format&fit=crop&q=80',
-    tags: ['Fiber Rich', 'Slow Burn']
-  },
-  {
-    id: 'm4',
-    name: 'Spiced Grilled Chicken Breast with Herb Pulav',
-    category: 'Lunch',
-    kcal: 560,
-    protein: '42g',
-    carbs: '52g',
-    fats: '15g',
-    isVeg: false,
-    image: 'https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=600&auto=format&fit=crop&q=80',
-    tags: ['Lean Muscle', 'Customer Favorite']
+    image: '/assets/menu/08-spinach-corn-rice.jpg',
+    tags: ['Paneer or Egg Thecha', 'Customer Favorite']
   },
 ];
 
@@ -178,3 +178,19 @@ export function isBengaluruPincode(pincode: string): boolean {
   const clean = pincode.replace(/\s+/g, '');
   return /^560\d{3}$/.test(clean);
 }
+
+export const getPerMealRate = (goalId: string, durationId: string): number => {
+  const rates: Record<string, Record<string, number>> = {
+    balanced: { '3day': 235, '1week': 220, '2week': 210 },
+    loss: { '3day': 245, '1week': 230, '2week': 220 },
+    gain: { '3day': 266.67, '1week': 250, '2week': 240 },
+  };
+  return rates[goalId]?.[durationId] ?? 230;
+};
+
+export const calcInvestment = (durationId: string, mealsPerDay: MealType[], goalId: string = 'loss'): number => {
+  const days = PLAN_DURATIONS.find(d => d.id === durationId)?.days ?? 5;
+  const rate = getPerMealRate(goalId, durationId);
+  return Math.round(rate * mealsPerDay.length * days);
+};
+

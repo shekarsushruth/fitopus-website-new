@@ -1,52 +1,51 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
 
 @theme {
-  --font-headline: "Poppins", sans-serif;
-  --font-body: "Inter", sans-serif;
-  --font-display: "Poppins", sans-serif;
-  --font-label: "Inter", sans-serif;
+  --font-headline: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-label: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 
-  /* Fitopus Kinetic Joy Palette */
-  --color-primary: #695f00;
+  /* FitOpus 2026–2027 Solar Yellow & Obsidian Editorial Palette */
+  --color-primary: #111111;
   --color-on-primary: #ffffff;
-  --color-primary-container: #fee705;
-  --color-on-primary-container: #726700;
-  --color-primary-fixed: #fbe400;
-  --color-primary-fixed-dim: #dcc800;
+  --color-primary-container: #ffc815;
+  --color-on-primary-container: #111111;
+  --color-primary-fixed: #ffc815;
+  --color-primary-fixed-dim: #e5b200;
 
-  --color-secondary: #006972;
+  --color-secondary: #165b33;
   --color-on-secondary: #ffffff;
-  --color-secondary-container: #83f0fe;
-  --color-on-secondary-container: #006d77;
+  --color-secondary-container: #e3f2e8;
+  --color-on-secondary-container: #124628;
 
-  --color-tertiary: #825154;
+  --color-tertiary: #111111;
   --color-on-tertiary: #ffffff;
-  --color-tertiary-container: #ffddde;
-  --color-on-tertiary-container: #8a585b;
+  --color-tertiary-container: #f3f0e8;
+  --color-on-tertiary-container: #111111;
 
-  --color-surface: #fff8f7;
-  --color-on-surface: #331013;
-  --color-surface-dim: #ffced0;
-  --color-surface-bright: #fff8f7;
+  --color-surface: #faf9f5;
+  --color-on-surface: #111111;
+  --color-surface-dim: #ece8de;
+  --color-surface-bright: #ffffff;
   --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #fff0f0;
-  --color-surface-container: #ffe9e9;
-  --color-surface-container-high: #ffe1e2;
-  --color-surface-container-highest: #ffdada;
-  --color-surface-variant: #ffdada;
-  --color-on-surface-variant: #4b4732;
+  --color-surface-container-low: #f5f3ec;
+  --color-surface-container: #efece3;
+  --color-surface-container-high: #e7e3d8;
+  --color-surface-container-highest: #dfd9cb;
+  --color-surface-variant: #f2efe7;
+  --color-on-surface-variant: #57534e;
 
-  --color-outline: #7c775f;
-  --color-outline-variant: #cdc7ab;
+  --color-outline: #78716c;
+  --color-outline-variant: #e2ded3;
 
-  --radius-lg: 2rem;
-  --radius-xl: 3rem;
+  --radius-lg: 1.5rem;
+  --radius-xl: 2rem;
 }
 
 @layer base {
   body {
-    @apply bg-surface text-on-surface font-body;
+    @apply bg-surface text-on-surface font-body antialiased;
   }
 }
 
@@ -55,11 +54,26 @@
 }
 
 .glass-header {
-  @apply bg-surface/60 backdrop-blur-2xl;
+  @apply bg-[#FAF9F5]/90 backdrop-blur-xl;
 }
 
-.organic-blob {
-  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-fitopus-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.animate-fitopus-marquee:hover {
+  animation-play-state: paused;
 }
 
 /* Variation 3: Editorial Greens Design Tokens */
@@ -98,4 +112,14 @@
   background: #1a1a1a;
   color: #f8f7f4;
 }
+
+/* FitOpus Season 01 Editorial Menu Typography */
+.font-menu-serif {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-menu-sans {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
 

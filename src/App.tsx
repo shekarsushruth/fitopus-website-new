@@ -13,12 +13,7 @@ import SuccessScreen from './components/SuccessScreen';
 import MenuScreen from './components/MenuScreen';
 import RootsScreen from './components/roots/RootsScreen';
 
-const DURATION_DAYS: Record<string, number> = { '3day': 3, '1week': 5, '2week': 10 };
-
-export const calcInvestment = (durationId: string, mealsPerDay: MealType[]): number => {
-  const days = DURATION_DAYS[durationId] ?? 5;
-  return 250 * mealsPerDay.length * days;
-};
+import { calcInvestment } from './constants';
 
 const STORAGE_KEY = 'fitopus_subscription_state_v1';
 
@@ -30,7 +25,7 @@ const getInitialSubscription = (): Subscription => {
       if (parsed.durationId && parsed.mealsPerDay) {
         return {
           ...parsed,
-          totalInvestment: calcInvestment(parsed.durationId, parsed.mealsPerDay)
+          totalInvestment: calcInvestment(parsed.durationId, parsed.mealsPerDay, parsed.primaryGoalId || 'loss')
         };
       }
     }
@@ -42,7 +37,7 @@ const getInitialSubscription = (): Subscription => {
     mealsPerDay: ['Breakfast', 'Dinner'],
     dietaryPreference: 'Vegetarian',
     primaryGoalId: 'loss',
-    totalInvestment: calcInvestment('1week', ['Breakfast', 'Dinner']),
+    totalInvestment: calcInvestment('1week', ['Breakfast', 'Dinner'], 'loss'),
     status: 'draft'
   };
 };
@@ -75,7 +70,7 @@ export default function App() {
   const updateSubscription = (sub: Partial<Subscription>) => {
     setState(prev => {
       const updated = { ...prev.subscription, ...sub };
-      updated.totalInvestment = calcInvestment(updated.durationId, updated.mealsPerDay);
+      updated.totalInvestment = calcInvestment(updated.durationId, updated.mealsPerDay, updated.primaryGoalId);
       return { ...prev, subscription: updated };
     });
   };
@@ -92,7 +87,7 @@ export default function App() {
         ...(durationId ? { durationId } : {}),
         ...(meals && meals.length > 0 ? { mealsPerDay: meals } : {}),
       };
-      updated.totalInvestment = calcInvestment(updated.durationId, updated.mealsPerDay);
+      updated.totalInvestment = calcInvestment(updated.durationId, updated.mealsPerDay, updated.primaryGoalId);
       return {
         ...prev,
         subscription: updated,
